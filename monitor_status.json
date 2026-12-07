@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-30T13:35:56.032Z",
+  "checkedAt": "2026-12-07T13:19:35.382Z",
   "overallStatus": "review-required",
   "lastKnownGoodRetained": true,
   "publication": {
@@ -19,8 +19,8 @@
     "state": "review-required",
     "summary": {
       "sourceCount": 3,
-      "unchangedSourceCount": 2,
-      "reviewRequiredSourceCount": 1,
+      "unchangedSourceCount": 1,
+      "reviewRequiredSourceCount": 2,
       "unavailableSourceCount": 0,
       "invalidSourceCount": 0,
       "sourceConflictCount": 2654
@@ -63,12 +63,12 @@
     }
   },
   "territorySources": {
-    "changedSourceCount": 3,
-    "unavailableSourceCount": 13
+    "changedSourceCount": 4,
+    "unavailableSourceCount": 12
   },
   "monitoringLimitations": {
     "limitationCount": 2,
-    "unavailableSourceCount": 16,
+    "unavailableSourceCount": 15,
     "items": [
       {
         "key": "official-source-access",
@@ -98,19 +98,15 @@
       {
         "key": "territory-source-access",
         "label": "Недоступны официальные страницы территорий",
-        "sourceCount": 13,
+        "sourceCount": 12,
         "sources": [
           {
-            "url": "https://bvi.org.uk/visas/",
-            "error": "fetch failed"
-          },
-          {
             "url": "https://evisa.gov.ai/",
-            "error": "fetch failed"
+            "error": "HTTP 403"
           },
           {
             "url": "https://evisa.gov.ai/Countries",
-            "error": "fetch failed"
+            "error": "HTTP 403"
           },
           {
             "url": "https://mfai.gov.ck/visa-and-permit-criteria",
@@ -164,10 +160,6 @@
     {
       "key": "source-conflict",
       "title": "[Borderly monitor:source-conflict] Разобрать конфликт источников"
-    },
-    {
-      "key": "source-freshness",
-      "title": "[Borderly monitor:source-freshness] Проверить свежесть источников"
     },
     {
       "key": "official-source-review",
