@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-07T13:19:35.382Z",
+  "checkedAt": "2026-12-14T19:10:00.307Z",
   "overallStatus": "review-required",
   "lastKnownGoodRetained": true,
   "publication": {
@@ -16,13 +16,13 @@
     "territory": "failure"
   },
   "externalSources": {
-    "state": "review-required",
+    "state": "invalid-source",
     "summary": {
       "sourceCount": 3,
       "unchangedSourceCount": 1,
-      "reviewRequiredSourceCount": 2,
+      "reviewRequiredSourceCount": 1,
       "unavailableSourceCount": 0,
-      "invalidSourceCount": 0,
+      "invalidSourceCount": 1,
       "sourceConflictCount": 2654
     }
   },
@@ -63,7 +63,7 @@
     }
   },
   "territorySources": {
-    "changedSourceCount": 4,
+    "changedSourceCount": 5,
     "unavailableSourceCount": 12
   },
   "monitoringLimitations": {
