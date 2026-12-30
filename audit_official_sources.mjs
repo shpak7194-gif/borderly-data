@@ -1,3 +1,4 @@
+import {analyze,checkQuotes} from './queue_analysis.mjs';
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -63,6 +64,7 @@ async function fetchUrl(url) {
     finalUrl: response.url,
     bytes: buffer.length,
     contentType,
+    html: buffer.toString("utf8"),
     normalizedText,
     normalizedSha256: normalizedSha256(normalizedText),
     etag: response.headers.get("etag"),
@@ -218,3 +220,38 @@ console.log(
   `Official source audit: ${overallState}; ${results.length} sources, ` +
     `${coveredDestinations.size} destinations, ${reviewRequired.length} require review.`
 );
+
+// Keep raw pages in memory only. Text matches never extend a manual verification.
+const stateById=new Map(results.map(r=>[r.id,r.state]));
+const pages=fetchedSources.map(({source,fetched})=>({
+  id:source.id,destinationIso2:source.destinationIso2,fetched,state:stateById.get(source.id),
+  trusted:fetched.state==='reachable' && fetched.finalUrl===source.urls[0] &&
+    !['invalid-content','blocked','unavailable'].includes(stateById.get(source.id))
+}));
+const queue=fs.existsSync('pending_review.json')?readJson('pending_review.json'):null;
+const analysis=analyze(queue,readJson('destinations.json'),pages,checkedAt);
+const evidence=readJson('official_rule_evidence.json').entries;
+const cache=new Map();
+for(const e of evidence){
+  const url=e.source.url;
+  if(!url.startsWith('https://'))throw new Error('HTTPS evidence required');
+  if(!cache.has(url))cache.set(url,fetchFirstAvailable({urls:[url]}));
+}
+analysis.citations=await Promise.all(evidence.map(async e=>checkQuotes(e,await cache.get(e.source.url))));
+analysis.expiring=analysis.citations.filter(c=>c.validUntil &&
+  Date.parse(c.validUntil)-Date.parse(checkedAt)<=45*86400000).map(c=>c.id);
+fs.writeFileSync('queue_analysis.json',jsonText(analysis));
+const rows=analysis.destinations;
+const count=items=>items.reduce((n,g)=>n+g.count,0);
+const summary=[
+  '### Borderly — проверка очереди',
+  'Всего '+count(rows)+', с адресами ведомств '+count(rows.filter(g=>g.sources.length))+
+    ', сопоставлено по тексту '+rows.reduce((n,g)=>n+g.signals.length,0)+'.',
+  'Найдены все фрагменты цитат у '+analysis.citations.filter(c=>c.state==='text-present').length+
+    ' из '+evidence.length+' записей. Это не переутверждение правил.',
+  'Подробности в артефакте queue_analysis.json.','','Страна | В очереди | Источники | Извлечено',
+  '---|---:|---|---:',
+  ...rows.map(g=>[g.destination,g.count,g.sources.join(', ')||'—',g.signals.length].join(' | '))
+].join('\n');
+console.log(summary.split('\n').slice(0,3).join('\n'));
+if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n');

@@ -34,6 +34,7 @@ const scripts = [
   "test_monitor_status.mjs",
   "test_update_pipeline.mjs",
   "test_daily.mjs",
+  "test_queue_analysis.mjs",
   "audit_data_quality.mjs",
   "audit_territories.mjs",
 ];

@@ -3,7 +3,7 @@ name: Update Borderly visa data
 on:
   push:
     branches: [main]
-    paths: [daily.mjs, official_rule_policies.json, official_rule_evidence.json]
+    paths: [daily.mjs, queue_analysis.mjs, official_destination_sources.json, official_rule_policies.json, official_rule_evidence.json]
   workflow_dispatch:
     inputs:
       pinned_source_only:
@@ -48,19 +48,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      - name: Audit official destination pages
-        id: official_audit
-        continue-on-error: true
-        shell: bash
-        env:
-          ACCEPT_OFFICIAL_FINGERPRINTS: ${{ inputs.accept_official_fingerprints || false }}
-        run: |
-          if [[ "$ACCEPT_OFFICIAL_FINGERPRINTS" == "true" ]]; then
-            node audit_official_sources.mjs --accept-current
-          else
-            node audit_official_sources.mjs
-          fi
-
       - name: Build official rule evidence report
         id: official_evidence
         continue-on-error: true
@@ -96,6 +83,19 @@ jobs:
             node daily.mjs
           fi
 
+      - name: Audit official destination pages
+        id: official_audit
+        continue-on-error: true
+        shell: bash
+        env:
+          ACCEPT_OFFICIAL_FINGERPRINTS: ${{ inputs.accept_official_fingerprints || false }}
+        run: |
+          if [[ "$ACCEPT_OFFICIAL_FINGERPRINTS" == "true" ]]; then
+            node audit_official_sources.mjs --accept-current
+          else
+            node audit_official_sources.mjs
+          fi
+
       - name: Validate complete repository state
         id: validation
         continue-on-error: true
@@ -124,6 +124,7 @@ jobs:
             external_dataset_diff.json
             source_freshness_report.json
             official_source_review.json
+            queue_analysis.json
             official_evidence_report.json
             territory_source_watch_candidate.json
             data_quality_review.json

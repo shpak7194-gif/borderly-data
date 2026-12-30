@@ -50,6 +50,18 @@ const updateResult = fs.existsSync("update_result.txt")
 const issues = [];
 const monitoringLimitations = [];
 
+const analysis=readOptionalJson("queue_analysis.json");
+if(analysis?.citations){
+  const pendingQuotes=analysis.citations.filter(c=>c.state!=="text-present");
+  if(pendingQuotes.length || analysis.expiring.length){
+    issues.push(issue("official-text-review","Перепроверить документы ведомств",[
+      "Отсутствие цитаты не отменяет правило. Подробности в queue_analysis.json.",
+      ...pendingQuotes.map(c=>"- "+c.id+" ("+c.state+") "+c.url),
+      ...analysis.expiring.map(id=>"- Истекает в пределах 45 дней или истекло: "+id)
+    ].join("\n")));
+  }
+}
+
 const failedAuditSteps = [
   ["external", externalAuditOutcome, external],
   ["official", officialAuditOutcome, official],
