@@ -381,6 +381,30 @@
       "validFrom": "2026-11-01",
       "verifiedAt": "2026-12-30",
       "note": "Ordinary-passport short-stay entry requires a visa from 2026-11-01. Exceptions include eligible valid visas or residence permits (Schengen, Australia, Japan, Canada, New Zealand, Ireland, USA, UK), for up to 30 days or shorter remaining validity. See MFA service notice of 2026-10-31."
+    },
+    {
+      "id": "kz-do-ordinary-tourism",
+      "label": "Dominican Republic to Kazakhstan — tourism only",
+      "passportNumerics": [
+        "214"
+      ],
+      "destinationNumeric": "398",
+      "rule": {
+        "status": "visa free",
+        "days": 60
+      },
+      "source": "Ministry of Foreign Affairs of Kazakhstan",
+      "sourceUrl": "https://www.gov.kz/org/mfa/press/article/details/6764?directionid=96&lang=en",
+      "verifiedAt": "2026-12-30",
+      "pageMarkers": [
+        "Dominican Republic",
+        "ordinary passport"
+      ],
+      "activePatterns": [
+        "visa-free up to 60 days"
+      ],
+      "releasePatterns": [],
+      "note": "Ordinary passport, tourism only. Check QazETA separately. Until 30 June 2027 lack of authorization alone does not justify refusal. From 1 July 2027 mandatory for covered travellers. https://www.gov.kz/org/mfa-athens/activities/77514?lang=ru&parentId=5551"
     }
   ]
 }

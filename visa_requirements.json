@@ -55717,7 +55717,14 @@
         "days": 90
       },
       "398": {
-        "status": "e-visa"
+        "status": "visa free",
+        "days": 60,
+        "officialPolicyId": "kz-do-ordinary-tourism",
+        "source": "Ministry of Foreign Affairs of Kazakhstan",
+        "sourceUrl": "https://www.gov.kz/org/mfa/press/article/details/6764?directionid=96&lang=en",
+        "sourceType": "official",
+        "updated": "2026-12-30",
+        "note": "Ordinary passport, tourism only. Check QazETA separately. Until 30 June 2027 lack of authorization alone does not justify refusal. From 1 July 2027 mandatory for covered travellers. https://www.gov.kz/org/mfa-athens/activities/77514?lang=ru&parentId=5551"
       },
       "400": {
         "status": "visa on arrival",
@@ -220184,7 +220191,7 @@
     "commercialSourcesOnly": true
   },
   "schemaVersion": 1,
-  "dataVersion": 18,
+  "dataVersion": 19,
   "provenance": {
     "schemaVersion": 1,
     "destinationSourceIds": {

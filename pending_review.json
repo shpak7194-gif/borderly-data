@@ -1,6 +1,6 @@
 {
-  "queueId": "06e71a0e924aa15406bc43e94e978fb90ac5744faabc80a8d1260f0868b21160",
-  "baseline": "f57b0707b782cbd3172d355e1a717d790d8fd0b28be8938441026751eacbbeeb",
+  "queueId": "31432f10defa313d5e5e558ddf9cd2c055b9fbb61bb862b2e1d906557b9c017e",
+  "baseline": "1988f5624f469070b97acbdc26d06b461996277067946b0239c970953e514df8",
   "groups": {
     "AO": [
       "909da7cdc4869d89620b47cd68aaa40aa195cb908d0314295817ab5c8e7a575b",
@@ -1886,7 +1886,6 @@
       "51717d1d6b25504ac7a2395656f2d8c709e921ad7811b40195bbea3c68c8ce1a",
       "7cfc8c6657a75727de2b00503f8b325110a4afcc4388fec95cbd86b4c4ef0d20",
       "e53e0b381ded6456b2377ddcf504e3ac7d701591f659669a88d0c3d8d05d0054",
-      "ff80c07690b662bec95c77f263d5b60bbc9fe49c4ba5f6bd9d6223ffc5d003a1",
       "c319ec51a2fc99275bba6a57854a0e2012d9beac9a5a514484926405ae3e8087",
       "01e3c4db9038a638db37036e580e78c2b265b2abf2cf07d454053e3e15db301e",
       "9798cd6ad64b15cf83358ae1dfb51c6cef2e9105489178da794b23b46bed0880",
@@ -3058,18 +3057,18 @@
     ]
   },
   "reasons": [
-    "Safety-budget category changes 2594 exceed limit 250",
+    "Safety-budget category changes 2593 exceed limit 250",
     "Per-passport category changes 21 exceed limit 12",
     "Per-destination category changes 198 exceed limit 30",
-    "2840 > 2500"
+    "2839 > 2500"
   ],
   "schemaVersion": 1,
   "published": false,
-  "currentVersion": 18,
+  "currentVersion": 19,
   "sourceSnapshot": {
     "schemaVersion": 1,
     "sourceId": "passport-index-data",
-    "file": "releases/passport_index_source_v19.json",
+    "file": "releases/passport_index_source_v20.json",
     "sourceUrl": "https://raw.githubusercontent.com/imorte/passport-index-data/refs/heads/main/passport-index.json",
     "sourceRepository": "https://github.com/imorte/passport-index-data",
     "sha256": "6bf019a1937356e3336cbcd643d36fdae00b073af46ffbf53e58784fd31aa76d",
@@ -3077,7 +3076,7 @@
     "passportCount": 199,
     "ruleCount": 39402
   },
-  "updaterChangedRules": 2840,
+  "updaterChangedRules": 2839,
   "updaterLimit": 2500,
   "candidateLimits": {
     "maxTotalCategoryChanges": 250,
@@ -3090,13 +3089,13 @@
   "candidateSafety": {
     "ok": false,
     "errors": [
-      "Safety-budget category changes 2594 exceed limit 250",
+      "Safety-budget category changes 2593 exceed limit 250",
       "Per-passport category changes 21 exceed limit 12",
       "Per-destination category changes 198 exceed limit 30"
     ],
     "metrics": {
-      "categoryChanges": 2604,
-      "safetyBudgetChanges": 2594,
+      "categoryChanges": 2603,
+      "safetyBudgetChanges": 2593,
       "certifiedTerritoryChanges": 10,
       "maxPerPassport": 21,
       "maxPerDestination": 198,
@@ -6836,7 +6835,7 @@
     ]
   },
   "counts": {
-    "category": 2604,
+    "category": 2603,
     "duration": 246
   },
   "byDestination": {
@@ -6854,7 +6853,7 @@
     "VE": 124,
     "AF": 179,
     "IR": 145,
-    "KZ": 86,
+    "KZ": 85,
     "LA": 155,
     "MA": 7,
     "PK": 118,
@@ -43170,20 +43169,6 @@
         "status": "e-visa"
       },
       "id": "ff7a281559a4ba02fddb47d930c5bd92cf557351199b3f7cb20f5caf7c61ffcc",
-      "priority": 1
-    },
-    {
-      "passport": "DO",
-      "destination": "KZ",
-      "type": "category",
-      "before": {
-        "status": "e-visa"
-      },
-      "after": {
-        "status": "eta",
-        "days": 90
-      },
-      "id": "ff80c07690b662bec95c77f263d5b60bbc9fe49c4ba5f6bd9d6223ffc5d003a1",
       "priority": 1
     },
     {

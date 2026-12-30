@@ -17,11 +17,31 @@
       "policyId": "us-proclamation-10998-full-tourist-suspension",
       "verificationStatus": "verified",
       "passportNumerics": [
-        "4", "104", "148", "178", "226", "232", "332", "364", "434", "706",
-        "729", "887", "854", "418", "466", "562", "694", "728", "760", "275"
+        "4",
+        "104",
+        "148",
+        "178",
+        "226",
+        "232",
+        "332",
+        "364",
+        "434",
+        "706",
+        "729",
+        "887",
+        "854",
+        "418",
+        "466",
+        "562",
+        "694",
+        "728",
+        "760",
+        "275"
       ],
       "destinationNumeric": "840",
-      "rule": {"status": "entry restricted"},
+      "rule": {
+        "status": "entry restricted"
+      },
       "validFrom": "2026-01-01",
       "source": {
         "authority": "U.S. Department of State",
@@ -41,14 +61,75 @@
         "for all nonimmigrant and immigrant visa categories"
       ],
       "requiredEvidenceTermGroups": [
-        ["january 1, 2026"],
-        ["fully suspended"],
-        ["all nonimmigrant and immigrant visa categories"],
-        ["afghanistan"], ["burma"], ["burkina faso"], ["chad"],
-        ["republic of the congo"], ["equatorial guinea"], ["eritrea"],
-        ["haiti"], ["iran"], ["laos"], ["libya"], ["mali"], ["niger"],
-        ["sierra leone"], ["somalia"], ["south sudan"], ["sudan"],
-        ["syria"], ["yemen"], ["palestinian authority"]
+        [
+          "january 1, 2026"
+        ],
+        [
+          "fully suspended"
+        ],
+        [
+          "all nonimmigrant and immigrant visa categories"
+        ],
+        [
+          "afghanistan"
+        ],
+        [
+          "burma"
+        ],
+        [
+          "burkina faso"
+        ],
+        [
+          "chad"
+        ],
+        [
+          "republic of the congo"
+        ],
+        [
+          "equatorial guinea"
+        ],
+        [
+          "eritrea"
+        ],
+        [
+          "haiti"
+        ],
+        [
+          "iran"
+        ],
+        [
+          "laos"
+        ],
+        [
+          "libya"
+        ],
+        [
+          "mali"
+        ],
+        [
+          "niger"
+        ],
+        [
+          "sierra leone"
+        ],
+        [
+          "somalia"
+        ],
+        [
+          "south sudan"
+        ],
+        [
+          "sudan"
+        ],
+        [
+          "syria"
+        ],
+        [
+          "yemen"
+        ],
+        [
+          "palestinian authority"
+        ]
       ],
       "quoteSha256": "90877598314e7db6b1f3a8c3707ff2189a93a8f83580ae47355aeff3a968aa68",
       "classification": {
@@ -66,11 +147,30 @@
       "policyId": "us-proclamation-10998-b-visa-suspension",
       "verificationStatus": "verified",
       "passportNumerics": [
-        "108", "192", "768", "862", "24", "28", "204", "384", "212", "266",
-        "270", "454", "478", "566", "686", "834", "776", "894", "716"
+        "108",
+        "192",
+        "768",
+        "862",
+        "24",
+        "28",
+        "204",
+        "384",
+        "212",
+        "266",
+        "270",
+        "454",
+        "478",
+        "566",
+        "686",
+        "834",
+        "776",
+        "894",
+        "716"
       ],
       "destinationNumeric": "840",
-      "rule": {"status": "entry restricted"},
+      "rule": {
+        "status": "entry restricted"
+      },
       "validFrom": "2026-01-01",
       "source": {
         "authority": "U.S. Department of State",
@@ -89,13 +189,72 @@
         "for nonimmigrant B-1/B-2 visitor visas"
       ],
       "requiredEvidenceTermGroups": [
-        ["january 1, 2026"],
-        ["partially suspended"],
-        ["b-1/b-2 visitor visas"],
-        ["angola"], ["antigua and barbuda"], ["benin"], ["burundi"],
-        ["cote d'ivoire"], ["cuba"], ["dominica"], ["gabon"], ["the gambia"],
-        ["malawi"], ["mauritania"], ["nigeria"], ["senegal"], ["tanzania"],
-        ["togo"], ["tonga"], ["venezuela"], ["zambia"], ["zimbabwe"]
+        [
+          "january 1, 2026"
+        ],
+        [
+          "partially suspended"
+        ],
+        [
+          "b-1/b-2 visitor visas"
+        ],
+        [
+          "angola"
+        ],
+        [
+          "antigua and barbuda"
+        ],
+        [
+          "benin"
+        ],
+        [
+          "burundi"
+        ],
+        [
+          "cote d'ivoire"
+        ],
+        [
+          "cuba"
+        ],
+        [
+          "dominica"
+        ],
+        [
+          "gabon"
+        ],
+        [
+          "the gambia"
+        ],
+        [
+          "malawi"
+        ],
+        [
+          "mauritania"
+        ],
+        [
+          "nigeria"
+        ],
+        [
+          "senegal"
+        ],
+        [
+          "tanzania"
+        ],
+        [
+          "togo"
+        ],
+        [
+          "tonga"
+        ],
+        [
+          "venezuela"
+        ],
+        [
+          "zambia"
+        ],
+        [
+          "zimbabwe"
+        ]
       ],
       "quoteSha256": "ddfff4f8bbd08cbaafb223b1f603c64c0019b91daeddd75822238fc289cd85c1",
       "classification": {
@@ -112,9 +271,13 @@
       "id": "tajikistan-russia-visa-free-evidence",
       "policyId": "tajikistan-russia-visa-free",
       "verificationStatus": "verified",
-      "passportNumerics": ["643"],
+      "passportNumerics": [
+        "643"
+      ],
       "destinationNumeric": "762",
-      "rule": {"status": "visa free"},
+      "rule": {
+        "status": "visa free"
+      },
       "source": {
         "authority": "Ministry of Foreign Affairs of the Republic of Tajikistan",
         "publisherType": "destination-foreign-ministry",
@@ -129,8 +292,12 @@
         "Russian Federation, without a visa, -"
       ],
       "requiredEvidenceTermGroups": [
-        ["russian federation"],
-        ["without a visa"]
+        [
+          "russian federation"
+        ],
+        [
+          "without a visa"
+        ]
       ],
       "quoteSha256": "969d5410ac0a8e780f745fed33a162a268dea11244518a53527f02e66defa2a1",
       "classification": {
@@ -145,9 +312,14 @@
       "id": "china-canada-30-day-visa-free-evidence",
       "policyId": "china-canada-30-day-visa-free",
       "verificationStatus": "verified",
-      "passportNumerics": ["124"],
+      "passportNumerics": [
+        "124"
+      ],
       "destinationNumeric": "156",
-      "rule": {"status": "visa free", "days": 30},
+      "rule": {
+        "status": "visa free",
+        "days": 30
+      },
       "source": {
         "authority": "National Immigration Administration of China",
         "publisherType": "destination-immigration",
@@ -164,10 +336,18 @@
         "up to 30 days"
       ],
       "requiredEvidenceTermGroups": [
-        ["canada"],
-        ["ordinary passports"],
-        ["visa-free"],
-        ["up to 30 days"]
+        [
+          "canada"
+        ],
+        [
+          "ordinary passports"
+        ],
+        [
+          "visa-free"
+        ],
+        [
+          "up to 30 days"
+        ]
       ],
       "quoteSha256": "08b21773557ab70ba1ead30bffa86db6d5559ad773b9e5c5e83e7ed8478cf97f",
       "classification": {
@@ -182,9 +362,14 @@
       "id": "china-united-kingdom-30-day-visa-free-evidence",
       "policyId": "china-united-kingdom-30-day-visa-free",
       "verificationStatus": "verified",
-      "passportNumerics": ["826"],
+      "passportNumerics": [
+        "826"
+      ],
       "destinationNumeric": "156",
-      "rule": {"status": "visa free", "days": 30},
+      "rule": {
+        "status": "visa free",
+        "days": 30
+      },
       "source": {
         "authority": "National Immigration Administration of China",
         "publisherType": "destination-immigration",
@@ -201,10 +386,18 @@
         "up to 30 days"
       ],
       "requiredEvidenceTermGroups": [
-        ["united kingdom of great britain and northern ireland"],
-        ["ordinary passports"],
-        ["visa-free"],
-        ["up to 30 days"]
+        [
+          "united kingdom of great britain and northern ireland"
+        ],
+        [
+          "ordinary passports"
+        ],
+        [
+          "visa-free"
+        ],
+        [
+          "up to 30 days"
+        ]
       ],
       "quoteSha256": "f2a55df3a8b3ce93b60b1287d7181b4a87c3072864a88411287c83fa1cd86e5a",
       "classification": {
@@ -219,9 +412,14 @@
       "id": "taiwan-haiti-evisa-evidence",
       "policyId": "taiwan-haiti-evisa",
       "verificationStatus": "verified",
-      "passportNumerics": ["332"],
+      "passportNumerics": [
+        "332"
+      ],
       "destinationNumeric": "158",
-      "rule": {"status": "e-visa", "days": 30},
+      "rule": {
+        "status": "e-visa",
+        "days": 30
+      },
       "source": {
         "authority": "Taiwan Bureau of Consular Affairs",
         "publisherType": "destination-foreign-ministry",
@@ -237,9 +435,15 @@
         "maximum duration of stay in Taiwan is 30 days"
       ],
       "requiredEvidenceTermGroups": [
-        ["haiti"],
-        ["eligible for an evisa"],
-        ["30 days"]
+        [
+          "haiti"
+        ],
+        [
+          "eligible for an evisa"
+        ],
+        [
+          "30 days"
+        ]
       ],
       "quoteSha256": "80da92cde39b6a8ffab48d755ee6d89cefd8f17e5b812181c5e7dfc4d788025d",
       "classification": {
@@ -254,9 +458,14 @@
       "id": "taiwan-russia-evisa-2026-2027-evidence",
       "policyId": "taiwan-russia-evisa-2026-2027",
       "verificationStatus": "verified",
-      "passportNumerics": ["643"],
+      "passportNumerics": [
+        "643"
+      ],
       "destinationNumeric": "158",
-      "rule": {"status": "e-visa", "days": 30},
+      "rule": {
+        "status": "e-visa",
+        "days": 30
+      },
       "validFrom": "2026-07-07",
       "validUntil": "2027-07-06",
       "source": {
@@ -273,12 +482,24 @@
         "maximum duration of stay in Taiwan is 30 days"
       ],
       "requiredEvidenceTermGroups": [
-        ["russia"],
-        ["ordinary passports"],
-        ["eligible for an evisa"],
-        ["july 7, 2026"],
-        ["july 6, 2027"],
-        ["30 days"]
+        [
+          "russia"
+        ],
+        [
+          "ordinary passports"
+        ],
+        [
+          "eligible for an evisa"
+        ],
+        [
+          "july 7, 2026"
+        ],
+        [
+          "july 6, 2027"
+        ],
+        [
+          "30 days"
+        ]
       ],
       "quoteSha256": "a2bcad59fb077f263a995b839b45b5dac94d3e5bc05506d9e7bb33e4bfe24939",
       "classification": {
@@ -293,9 +514,14 @@
       "id": "taiwan-turkiye-evisa-evidence",
       "policyId": "taiwan-turkiye-evisa",
       "verificationStatus": "verified",
-      "passportNumerics": ["792"],
+      "passportNumerics": [
+        "792"
+      ],
       "destinationNumeric": "158",
-      "rule": {"status": "e-visa", "days": 30},
+      "rule": {
+        "status": "e-visa",
+        "days": 30
+      },
       "source": {
         "authority": "Taiwan Bureau of Consular Affairs",
         "publisherType": "destination-foreign-ministry",
@@ -310,10 +536,18 @@
         "maximum duration of stay in Taiwan is 30 days"
       ],
       "requiredEvidenceTermGroups": [
-        ["türkiye"],
-        ["ordinary passports"],
-        ["eligible for an evisa"],
-        ["30 days"]
+        [
+          "türkiye"
+        ],
+        [
+          "ordinary passports"
+        ],
+        [
+          "eligible for an evisa"
+        ],
+        [
+          "30 days"
+        ]
       ],
       "quoteSha256": "aee7c26eddc488e1230fd2a94522e1a8a93a3634dcb57be3b886de5d4f8215bc",
       "classification": {
@@ -328,9 +562,14 @@
       "id": "taiwan-oman-14-day-visa-free-evidence",
       "policyId": "taiwan-oman-14-day-visa-free",
       "verificationStatus": "verified",
-      "passportNumerics": ["512"],
+      "passportNumerics": [
+        "512"
+      ],
       "destinationNumeric": "158",
-      "rule": {"status": "visa free", "days": 14},
+      "rule": {
+        "status": "visa free",
+        "days": 14
+      },
       "source": {
         "authority": "Taiwan Bureau of Consular Affairs",
         "publisherType": "destination-foreign-ministry",
@@ -345,9 +584,15 @@
         "Nationals of Oman are eligible for the visa-exemption program, with a duration of stay of up to 14 days."
       ],
       "requiredEvidenceTermGroups": [
-        ["nationals of oman"],
-        ["visa-exemption program"],
-        ["up to 14 days"]
+        [
+          "nationals of oman"
+        ],
+        [
+          "visa-exemption program"
+        ],
+        [
+          "up to 14 days"
+        ]
       ],
       "quoteSha256": "b919978b69bfac92de8aa8586dad19f550e572b8402b9f2f0bbab91afffa2c2b",
       "classification": {
@@ -362,9 +607,14 @@
       "id": "russia-uae-ordinary-passport-visa-free-evidence",
       "policyId": "russia-uae-ordinary-passport-visa-free",
       "verificationStatus": "verified",
-      "passportNumerics": ["784"],
+      "passportNumerics": [
+        "784"
+      ],
       "destinationNumeric": "643",
-      "rule": {"status": "visa free", "days": 90},
+      "rule": {
+        "status": "visa free",
+        "days": 90
+      },
       "source": {
         "authority": "Consular Department, Ministry of Foreign Affairs of the Russian Federation",
         "publisherType": "destination-foreign-ministry",
@@ -378,10 +628,18 @@
         "ОАЭ. Без виз по всем видам паспортов – до 90 дней."
       ],
       "requiredEvidenceTermGroups": [
-        ["оаэ"],
-        ["без виз"],
-        ["всем видам паспортов"],
-        ["до 90 дней"]
+        [
+          "оаэ"
+        ],
+        [
+          "без виз"
+        ],
+        [
+          "всем видам паспортов"
+        ],
+        [
+          "до 90 дней"
+        ]
       ],
       "quoteSha256": "02f61bd8c058bd17ac109b27964742a1f04857e41887384261c98fc706db52cf",
       "classification": {
@@ -452,6 +710,57 @@
         "issuedAt": "before-travel",
         "inPersonStepRequired": true,
         "rationale": "MFA confirms the ordinary-passport visa requirement and consular/VFS applications; electronic visas are a planned future system. See October service notice for exceptions."
+      }
+    },
+    {
+      "id": "kz-do-ordinary-tourism-evidence",
+      "policyId": "kz-do-ordinary-tourism",
+      "verificationStatus": "verified",
+      "passportNumerics": [
+        "214"
+      ],
+      "destinationNumeric": "398",
+      "rule": {
+        "status": "visa free",
+        "days": 60
+      },
+      "source": {
+        "authority": "Ministry of Foreign Affairs of Kazakhstan",
+        "publisherType": "destination-foreign-ministry",
+        "tier": 1,
+        "url": "https://www.gov.kz/org/mfa/press/article/details/6764?directionid=96&lang=en",
+        "language": "en",
+        "checkedAt": "2026-12-30",
+        "contentDate": "2026-08-21",
+        "collectionMethod": "structured-official-page"
+      },
+      "quoteFragments": [
+        "N – ordinary passport",
+        "Dominican Republic",
+        "visa-free up to 60 days"
+      ],
+      "quoteSha256": "2caaf0da7f27d668a7a457d56f4d77f466d84487f250de4674922dfb9bb5609f",
+      "requiredEvidenceTermGroups": [
+        [
+          "ordinary passport"
+        ],
+        [
+          "dominican republic"
+        ],
+        [
+          "60 days"
+        ]
+      ],
+      "supportingSources": [
+        "https://www.gov.kz/org/mfa-athens/activities/77514?lang=ru&parentId=5551",
+        "https://adilet.zan.kz/rus/docs/P2300000023"
+      ],
+      "classification": {
+        "freedomOfMovement": false,
+        "preTravelAction": "none",
+        "issuedAt": "none",
+        "inPersonStepRequired": false,
+        "rationale": "Column N and the bilateral tourism agreement confirm 60 days. QazETA transitional notice checked separately."
       }
     }
   ]
