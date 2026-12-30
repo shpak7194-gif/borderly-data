@@ -76,7 +76,14 @@ async function fetchFirstAvailable(source) {
   const attempts = [];
   for (const url of source.urls) {
     try {
-      const fetched = await fetchUrl(url);
+      let fetched;
+      try {fetched=await fetchUrl(url);}
+      catch(error){
+        if(!/HTTP 50[234]|timeout|timed out|fetch failed/i.test(error.message))throw error;
+        attempts.push({url,state:"retry",error:error.message});
+        await new Promise(resolve=>setTimeout(resolve,2000));
+        fetched=await fetchUrl(url);
+      }
       attempts.push({ url, state: fetched.state, ...(fetched.error ? { error: fetched.error } : {}) });
       if (fetched.state === "reachable") return { ...fetched, requestedUrl: url, attempts };
       if (fetched.state === "blocked") return { ...fetched, requestedUrl: url, attempts };

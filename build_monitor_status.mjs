@@ -62,6 +62,13 @@ if(analysis?.citations){
   }
 }
 
+const activation=readOptionalJson("activation.json");
+if(activation && (!["activate","retained"].includes(activation.state) ||
+    Date.parse(activation.reviewBy)-Date.parse(checkedAt)<45*86400000)){
+  issues.push(issue("scheduled-policy-review","Проверить срок или текст официального правила",
+    [activation.id,activation.state,activation.reviewBy,...(activation.links??[])].join("\n")));
+}
+
 const failedAuditSteps = [
   ["external", externalAuditOutcome, external],
   ["official", officialAuditOutcome, official],

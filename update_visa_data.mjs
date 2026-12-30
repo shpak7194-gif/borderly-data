@@ -1127,7 +1127,7 @@ function writeBulkReview({ stored, next, changedRules, passportIndexSnapshot, qu
 
 async function main() {
 
-  fs.rmSync("update_result.txt", { force: true });
+  if (!process.argv.includes("--review-only")) fs.rmSync("update_result.txt", { force: true });
   const databasePath = path.resolve(DATABASE_FILE);
   const versionPath = path.resolve(VERSION_FILE);
   const stored = readJson(databasePath);
@@ -1691,6 +1691,10 @@ async function main() {
     baseDir: process.cwd(),
   });
 
+  if (process.argv.includes("--review-only")) {
+    writeBulkReview({ stored, next, changedRules, passportIndexSnapshot, qualityPolicy });
+    return;
+  }
   const budgetOnly = !candidateSafety.ok && candidateSafety.errors.every(e =>
     /^(Safety-budget|Per-passport|Per-destination) category changes /.test(e));
   if (changedRules > MAX_CHANGED_RULES || budgetOnly) {

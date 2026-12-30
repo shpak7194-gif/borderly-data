@@ -116,12 +116,13 @@ const args = {
   database,
   destinationManifest,
   allowedStatuses: new Set(taxonomy.statuses.map((item) => item.value)),
-  today: "2026-12-30",
+  today: database.updated,
 };
 const validation = validateOfficialEvidenceRegistry(args);
 assert.equal(validation.ok, true, validation.errors.join("\n"));
-assert.equal(validation.entries.length, 11);
-assert.equal(validation.coveredPairs.size, 52);
+const added = Number(officialRulePolicies.policies.some(p=>p.id==="kz-do-ordinary-tourism"));
+assert.equal(validation.entries.length, 11+added);
+assert.equal(validation.coveredPairs.size, 52+added);
 const montenegro = officialRulePolicies.policies.find(p => p.id === "me-visa-regime-november-2026");
 assert.equal(montenegro.validFrom, "2026-11-01");
 for (const passport of ["112", "156", "643", "682", "792"]) {
@@ -164,7 +165,7 @@ try {
     cwd: process.cwd(),
     env: {
       ...process.env,
-      BORDERLY_TODAY: "2026-12-30",
+      BORDERLY_TODAY: database.updated,
       OFFICIAL_EVIDENCE_REPORT_FILE: reportFile,
     },
     encoding: "utf8",
@@ -172,16 +173,16 @@ try {
   assert.equal(run.status, 0, run.stderr);
   const report = readJson(reportFile);
   assert.equal(report.overallState, "stale-evidence");
-  assert.equal(report.summary.activePolicyPairCount, 52);
-  assert.equal(report.summary.verifiedPolicyPairCount, 52);
+  assert.equal(report.summary.activePolicyPairCount, 52+added);
+  assert.equal(report.summary.verifiedPolicyPairCount, 52+added);
   assert.equal(report.summary.missingPolicyEvidencePairCount, 0);
-  assert.equal(report.summary.officialMetadataRuleCount, 8492);
+  assert.equal(report.summary.officialMetadataRuleCount, 8492+added);
   assert.equal(report.summary.territoryPolicyCount, 25);
   assert.equal(report.summary.verifiedTerritoryPolicyCount, 25);
   assert.equal(report.summary.territoryMatrixRuleCount, 4975);
   assert.equal(report.summary.verifiedTerritoryMatrixRuleCount, 4975);
   assert.equal(report.summary.missingTerritoryMatrixEvidenceRuleCount, 0);
-  assert.equal(report.summary.evidenceCoveredRuleCount, 5027);
+  assert.equal(report.summary.evidenceCoveredRuleCount, 5027+added);
   assert.equal(report.summary.metadataOnlyRuleCount, 3465);
   assert.equal(report.territoryMatrixEvidence.length, 25);
   assert.equal(report.automaticPublicationAllowed, false);

@@ -3,7 +3,7 @@ name: Update Borderly visa data
 on:
   push:
     branches: [main]
-    paths: [daily.mjs, queue_analysis.mjs, official_destination_sources.json, official_rule_policies.json, official_rule_evidence.json]
+    paths: [daily.mjs, approved_rules.mjs, queue_analysis.mjs, official_destination_sources.json, official_rule_policies.json, official_rule_evidence.json]
   workflow_dispatch:
     inputs:
       pinned_source_only:
@@ -48,11 +48,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      - name: Build official rule evidence report
-        id: official_evidence
-        continue-on-error: true
-        run: node build_official_evidence_report.mjs
-
       - name: Audit official territory pages
         id: territory_audit
         continue-on-error: true
@@ -80,7 +75,7 @@ jobs:
           if [[ "$PINNED_SOURCE_ONLY" == "true" ]]; then
             node daily.mjs --pinned-source
           else
-            node daily.mjs
+            node daily.mjs --approved
           fi
 
       - name: Audit official destination pages
@@ -95,6 +90,11 @@ jobs:
           else
             node audit_official_sources.mjs
           fi
+
+      - name: Build official rule evidence report
+        id: official_evidence
+        continue-on-error: true
+        run: node build_official_evidence_report.mjs
 
       - name: Validate complete repository state
         id: validation
@@ -131,6 +131,7 @@ jobs:
             bulk_update_review.json
             blocked_source.json
             daily_status.json
+            activation.json
             pending_review.json
             monitor_status.json
             monitor_issues.json
@@ -145,7 +146,7 @@ jobs:
           DATA_UPDATED=false
           if [[ -f update_result.txt ]] && grep -qx "updated" update_result.txt; then
             DATA_UPDATED=true
-            git add visa_requirements.json passport_index_source.json version.json releases
+            git add official_rule_policies.json official_rule_evidence.json visa_requirements.json passport_index_source.json version.json releases
           fi
 
           STATUS_UPDATED=false
@@ -204,10 +205,11 @@ jobs:
             const monitored = allOpen.filter(item =>
               !item.pull_request && item.title.startsWith("[Borderly monitor:")
             );
+            const stable = body => (body || "").replace(/^Проверено: .*$/gm,"");
             for (const item of desired.values()) {
               const existing = monitored.find(issue => issue.title.startsWith(`[Borderly monitor:${item.key}]`));
               if (existing) {
-                if (existing.title !== item.title || existing.body !== item.body) {
+                if (existing.title !== item.title || stable(existing.body) !== stable(item.body)) {
                   await github.rest.issues.update({
                     owner: context.repo.owner,
                     repo: context.repo.repo,

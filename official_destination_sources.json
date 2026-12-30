@@ -406,6 +406,158 @@
       ],
       "refreshEveryDays": 1,
       "autoApply": false
+    },
+    {
+      "id": "af-visa-monitor",
+      "label": "Afghanistan MFA",
+      "authority": "Afghanistan MFA",
+      "sourcePriority": 1,
+      "destinationIso2": [
+        "AF"
+      ],
+      "urls": [
+        "https://mfa.gov.af/en/tourist-visa/"
+      ],
+      "requiredMarkerGroups": [
+        [
+          "tourist visa"
+        ]
+      ],
+      "refreshEveryDays": 1,
+      "autoApply": false
+    },
+    {
+      "id": "ao-visa-monitor",
+      "label": "Angola Embassy in Belgium",
+      "authority": "Angola Embassy in Belgium",
+      "sourcePriority": 1,
+      "destinationIso2": [
+        "AO"
+      ],
+      "urls": [
+        "https://belgica.mirex.gov.ao/web/actos/371/vistos-consular"
+      ],
+      "requiredMarkerGroups": [
+        [
+          "visto"
+        ]
+      ],
+      "refreshEveryDays": 1,
+      "autoApply": false
+    },
+    {
+      "id": "cl-visa-monitor",
+      "label": "Chile Consular Services",
+      "authority": "Chile Consular Services",
+      "sourcePriority": 1,
+      "destinationIso2": [
+        "CL"
+      ],
+      "urls": [
+        "https://www.consulado.gob.cl/autorizacion-previa-o-visa"
+      ],
+      "requiredMarkerGroups": [
+        [
+          "autorización previa"
+        ]
+      ],
+      "refreshEveryDays": 1,
+      "autoApply": false
+    },
+    {
+      "id": "cv-visa-monitor",
+      "label": "Cabo Verde Government",
+      "authority": "Cabo Verde Government",
+      "sourcePriority": 1,
+      "destinationIso2": [
+        "CV"
+      ],
+      "urls": [
+        "https://www.gov.cv/en/paises-isentos-de-visto-para-cabo-verde"
+      ],
+      "requiredMarkerGroups": [
+        [
+          "visa"
+        ]
+      ],
+      "refreshEveryDays": 1,
+      "autoApply": false
+    },
+    {
+      "id": "mw-visa-monitor",
+      "label": "Malawi Immigration",
+      "authority": "Malawi Immigration",
+      "sourcePriority": 1,
+      "destinationIso2": [
+        "MW"
+      ],
+      "urls": [
+        "https://immigration.gov.mw/visa/"
+      ],
+      "requiredMarkerGroups": [
+        [
+          "visa"
+        ]
+      ],
+      "refreshEveryDays": 1,
+      "autoApply": false
+    },
+    {
+      "id": "tt-visa-monitor",
+      "label": "Trinidad and Tobago Ministry of Homeland Security",
+      "authority": "Trinidad and Tobago Ministry of Homeland Security",
+      "sourcePriority": 1,
+      "destinationIso2": [
+        "TT"
+      ],
+      "urls": [
+        "https://homelandsecurity.gov.tt/divisions/immigrationdivision/evisa-online/"
+      ],
+      "requiredMarkerGroups": [
+        [
+          "visa"
+        ]
+      ],
+      "refreshEveryDays": 1,
+      "autoApply": false
+    },
+    {
+      "id": "tz-visa-monitor",
+      "label": "Tanzania Immigration",
+      "authority": "Tanzania Immigration",
+      "sourcePriority": 1,
+      "destinationIso2": [
+        "TZ"
+      ],
+      "urls": [
+        "https://visa.immigration.go.tz/guidelines"
+      ],
+      "requiredMarkerGroups": [
+        [
+          "visa"
+        ]
+      ],
+      "refreshEveryDays": 1,
+      "autoApply": false
+    },
+    {
+      "id": "kz-visa-monitor",
+      "label": "Kazakhstan Embassy in Greece",
+      "authority": "Kazakhstan Embassy in Greece",
+      "sourcePriority": 1,
+      "destinationIso2": [
+        "KZ"
+      ],
+      "urls": [
+        "https://www.gov.kz/org/mfa-athens/activities/77514?lang=ru&parentId=5551"
+      ],
+      "requiredMarkerGroups": [
+        [
+          "30 июня 2027"
+        ]
+      ],
+      "refreshEveryDays": 1,
+      "autoApply": false
     }
   ]
 }

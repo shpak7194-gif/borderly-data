@@ -46,6 +46,8 @@ try {
   const first=run('mass.json','quarantine');
   assert.equal(first.result,'updated');
   const after=read('version.json');
+  assert.equal(read('pending_review.json').baseline,after.databaseSha256);
+  assert.equal(fs.readFileSync('update_result.txt','utf8').trim(),'updated');
   assert.equal(after.version,18);
   assert.equal(hash(after.database),after.databaseSha256);
   assert.equal(hash('visa_requirements.json'),after.databaseSha256);
