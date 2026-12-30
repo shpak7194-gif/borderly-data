@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-08-14",
+  "generatedAt": "2026-12-30",
   "mode": "accuracy-first",
   "quarantinedChanges": [],
   "quarantinedCount": 0,
@@ -8,27 +8,88 @@
     "ok": true,
     "errors": [],
     "metrics": {
-      "categoryChanges": 2,
-      "safetyBudgetChanges": 0,
-      "certifiedTerritoryChanges": 2,
-      "maxPerPassport": 0,
-      "maxPerDestination": 0,
+      "categoryChanges": 4,
+      "safetyBudgetChanges": 4,
+      "certifiedTerritoryChanges": 0,
+      "maxPerPassport": 1,
+      "maxPerDestination": 4,
       "unverifiedCategoryChanges": 0,
       "unverifiedRestrictiveChanges": 0,
       "newFreedomRules": 0
     },
-    "changes": []
+    "changes": [
+      {
+        "key": "112:499",
+        "passportId": "112",
+        "destinationId": "499",
+        "destinationIso2": "ME",
+        "sourceKind": "passport-index-core",
+        "before": {
+          "status": "visa free",
+          "days": 30
+        },
+        "after": {
+          "status": "visa required"
+        },
+        "authoritative": true
+      },
+      {
+        "key": "643:499",
+        "passportId": "643",
+        "destinationId": "499",
+        "destinationIso2": "ME",
+        "sourceKind": "passport-index-core",
+        "before": {
+          "status": "visa free",
+          "days": 30
+        },
+        "after": {
+          "status": "visa required"
+        },
+        "authoritative": true
+      },
+      {
+        "key": "682:499",
+        "passportId": "682",
+        "destinationId": "499",
+        "destinationIso2": "ME",
+        "sourceKind": "passport-index-core",
+        "before": {
+          "status": "visa free",
+          "days": 90
+        },
+        "after": {
+          "status": "visa required"
+        },
+        "authoritative": true
+      },
+      {
+        "key": "792:499",
+        "passportId": "792",
+        "destinationId": "499",
+        "destinationIso2": "ME",
+        "sourceKind": "passport-index-core",
+        "before": {
+          "status": "visa free",
+          "days": 30
+        },
+        "after": {
+          "status": "visa required"
+        },
+        "authoritative": true
+      }
+    ]
   },
   "qualityAudit": {
     "ok": true,
     "mode": "accuracy-first",
-    "checkedAt": "2026-08-14",
+    "checkedAt": "2026-12-30",
     "errors": [],
     "warnings": [],
     "metrics": {
       "passports": 199,
       "destinations": 248,
-      "officialProtectedPairs": 47,
+      "officialProtectedPairs": 52,
       "regressionRules": 9,
       "freedomRules": 1142,
       "freedomRegistryPairs": 1142,
@@ -52,8 +113,7 @@
         "special permit": 0,
         "mixed requirements": 0
       }
-    },
-    "pendingDestinations": []
+    }
   },
   "passportIndexExactness": {
     "ok": true,
@@ -62,8 +122,8 @@
       "passports": 199,
       "coreDestinations": 199,
       "checkedSourceRules": 39402,
-      "exactRules": 38418,
-      "protectedOfficialRules": 984,
+      "exactRules": 38413,
+      "protectedOfficialRules": 989,
       "statusCounts": {
         "e-visa": 7965,
         "visa required": 12070,

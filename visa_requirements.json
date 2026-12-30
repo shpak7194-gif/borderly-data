@@ -1,7 +1,7 @@
 {
   "source": "Borderly Visa Data",
   "sourceUrl": "https://github.com/shpak7194-gif/borderly-data",
-  "updated": "2026-08-14",
+  "updated": "2026-12-30",
   "passports": {
     "4": {
       "8": {
@@ -30432,8 +30432,13 @@
         "days": 90
       },
       "499": {
-        "status": "visa free",
-        "days": 30
+        "status": "visa required",
+        "officialPolicyId": "me-visa-regime-november-2026",
+        "source": "Ministry of Foreign Affairs of Montenegro",
+        "sourceUrl": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa",
+        "sourceType": "official",
+        "updated": "2026-12-30",
+        "note": "Ordinary-passport short-stay entry requires a visa from 2026-11-01. Exceptions include eligible valid visas or residence permits (Schengen, Australia, Japan, Canada, New Zealand, Ireland, USA, UK), for up to 30 days or shorter remaining validity. See MFA service notice of 2026-10-31."
       },
       "500": {
         "status": "e-visa",
@@ -39976,7 +39981,13 @@
         "status": "e-visa"
       },
       "499": {
-        "status": "visa required"
+        "status": "visa required",
+        "officialPolicyId": "me-visa-regime-november-2026",
+        "source": "Ministry of Foreign Affairs of Montenegro",
+        "sourceUrl": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa",
+        "sourceType": "official",
+        "updated": "2026-12-30",
+        "note": "Ordinary-passport short-stay entry requires a visa from 2026-11-01. Exceptions include eligible valid visas or residence permits (Schengen, Australia, Japan, Canada, New Zealand, Ireland, USA, UK), for up to 30 days or shorter remaining validity. See MFA service notice of 2026-10-31."
       },
       "500": {
         "status": "e-visa",
@@ -163667,8 +163678,13 @@
         "days": 90
       },
       "499": {
-        "status": "visa free",
-        "days": 30
+        "status": "visa required",
+        "officialPolicyId": "me-visa-regime-november-2026",
+        "source": "Ministry of Foreign Affairs of Montenegro",
+        "sourceUrl": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa",
+        "sourceType": "official",
+        "updated": "2026-12-30",
+        "note": "Ordinary-passport short-stay entry requires a visa from 2026-11-01. Exceptions include eligible valid visas or residence permits (Schengen, Australia, Japan, Canada, New Zealand, Ireland, USA, UK), for up to 30 days or shorter remaining validity. See MFA service notice of 2026-10-31."
       },
       "500": {
         "status": "e-visa",
@@ -171330,8 +171346,13 @@
         "status": "e-visa"
       },
       "499": {
-        "status": "visa free",
-        "days": 90
+        "status": "visa required",
+        "officialPolicyId": "me-visa-regime-november-2026",
+        "source": "Ministry of Foreign Affairs of Montenegro",
+        "sourceUrl": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa",
+        "sourceType": "official",
+        "updated": "2026-12-30",
+        "note": "Ordinary-passport short-stay entry requires a visa from 2026-11-01. Exceptions include eligible valid visas or residence permits (Schengen, Australia, Japan, Canada, New Zealand, Ireland, USA, UK), for up to 30 days or shorter remaining validity. See MFA service notice of 2026-10-31."
       },
       "500": {
         "status": "e-visa",
@@ -201242,8 +201263,13 @@
         "days": 90
       },
       "499": {
-        "status": "visa free",
-        "days": 30
+        "status": "visa required",
+        "officialPolicyId": "me-visa-regime-november-2026",
+        "source": "Ministry of Foreign Affairs of Montenegro",
+        "sourceUrl": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa",
+        "sourceType": "official",
+        "updated": "2026-12-30",
+        "note": "Ordinary-passport short-stay entry requires a visa from 2026-11-01. Exceptions include eligible valid visas or residence permits (Schengen, Australia, Japan, Canada, New Zealand, Ireland, USA, UK), for up to 30 days or shorter remaining validity. See MFA service notice of 2026-10-31."
       },
       "500": {
         "status": "e-visa",
@@ -220149,17 +220175,16 @@
     "unverifiedCategoryChanges": "quarantined",
     "freedomPolicy": "closed-registry",
     "territoryAuditVersion": 2,
-    "territoryAuditDate": "2026-08-14",
+    "territoryAuditDate": "2026-12-30",
+    "officialTerritoryMatrices": 25,
+    "pendingTerritoryAudits": 0,
     "visaStatusAuthority": "published-database-only",
     "clientOverridesAllowed": false,
     "arrivalCardsAffectVisaStatus": false,
-    "commercialSourcesOnly": true,
-    "unsupportedTerritoryPolicy": "no-data-until-official-audit",
-    "officialTerritoryMatrices": 25,
-    "pendingTerritoryAudits": 0
+    "commercialSourcesOnly": true
   },
   "schemaVersion": 1,
-  "dataVersion": 17,
+  "dataVersion": 18,
   "provenance": {
     "schemaVersion": 1,
     "destinationSourceIds": {

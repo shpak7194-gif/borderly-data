@@ -33,6 +33,7 @@ const scripts = [
   "test_territory_matrix_evidence.mjs",
   "test_monitor_status.mjs",
   "test_update_pipeline.mjs",
+  "test_daily.mjs",
   "audit_data_quality.mjs",
   "audit_territories.mjs",
 ];

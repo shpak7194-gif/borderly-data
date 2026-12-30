@@ -37,6 +37,8 @@ const official = readOptionalJson("official_source_review.json");
 const officialEvidence = readOptionalJson("official_evidence_report.json");
 const territory = readOptionalJson("territory_source_watch_candidate.json");
 const updateOutcome = process.env.UPDATE_OUTCOME ?? "unknown";
+const daily = readOptionalJson("daily_status.json");
+const pinnedSourceOnly = (daily && daily.mode !== "live") || process.env.PINNED_SOURCE_ONLY === "true";
 const validationOutcome = process.env.VALIDATION_OUTCOME ?? "unknown";
 const externalAuditOutcome = process.env.EXTERNAL_AUDIT_OUTCOME ?? "unknown";
 const officialAuditOutcome = process.env.OFFICIAL_AUDIT_OUTCOME ?? "unknown";
@@ -292,15 +294,18 @@ if ((territory?.unavailableSourceCount ?? 0) > 0) {
   });
 }
 
-if (updateOutcome !== "success") {
+if (updateOutcome !== "success" || validationOutcome !== "success" || pinnedSourceOnly) {
   issues.push(
     issue(
       "update-pipeline-failure",
       "Сбой безопасного обновления",
       [
-        "Updater завершился неуспешно; изменения не должны публиковаться.",
+        pinnedSourceOnly && updateOutcome === "success"
+          ? "Использован закреплённый снимок. Новый общий источник не принят."
+          : "Updater завершился неуспешно; изменения не должны публиковаться.",
         "",
         `Проверено: ${checkedAt}`,
+        "Feed: "+(daily?.mode ?? "unknown")+" Queue: "+(daily?.pending ?? "none"),
         `GitHub Actions outcome: **${updateOutcome}**`,
         `Результат updater: **${updateResult}**`,
         "",
@@ -319,6 +324,7 @@ if (validationOutcome !== "success") {
         "Новая база не должна публиковаться, пока `node validate_all.mjs` не завершится успешно.",
         "",
         `Проверено: ${checkedAt}`,
+        "Feed: "+(daily?.mode ?? "unknown")+" Queue: "+(daily?.pending ?? "none"),
         `GitHub Actions outcome: **${validationOutcome}**`,
       ].join("\n")
     )
@@ -338,7 +344,9 @@ const status = {
   overallStatus,
   lastKnownGoodRetained: true,
   publication: {
+    daily,
     updateOutcome,
+    pinnedSourceOnly,
     validationOutcome,
     updateResult,
     eligible:

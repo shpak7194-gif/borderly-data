@@ -19,10 +19,10 @@ try {
     UPDATE_OUTCOME: "success",
     VALIDATION_OUTCOME: "success",
   };
-  const runMonitor = () =>
+  const runMonitor = (env = {}) =>
     spawnSync(process.execPath, ["build_monitor_status.mjs"], {
       cwd: temporaryDir,
-      env: monitorEnvironment,
+      env: { ...monitorEnvironment, ...env },
       encoding: "utf8",
     });
   writeJson("external_dataset_diff.json", {
@@ -234,6 +234,19 @@ try {
     "Real official-page changes must remain actionable"
   );
 
+  writeJson("daily_status.json",{mode:"quarantine",result:"no_changes"});
+  assert.equal(runMonitor().status,0);
+  const automatic=JSON.parse(fs.readFileSync(path.join(temporaryDir,"monitor_status.json")));
+  assert.equal(automatic.overallStatus,"review-required");
+  assert(automatic.issues.some(i=>i.key==="update-pipeline-failure"));
+  fs.unlinkSync(path.join(temporaryDir,"daily_status.json"));
+  const pinnedRun = runMonitor({ PINNED_SOURCE_ONLY: "true" });
+  assert.equal(pinnedRun.status, 0, pinnedRun.stderr);
+  const pinnedStatus = JSON.parse(fs.readFileSync(path.join(temporaryDir, "monitor_status.json")));
+  assert.equal(pinnedStatus.publication.pinnedSourceOnly, true);
+  assert.equal(pinnedStatus.publication.eligible, true);
+  assert(pinnedStatus.issues.some(item => item.key === "update-pipeline-failure"),
+    "Pinned-source dispatch must not close the live-feed review issue");
   console.log("Monitoring status and issue-deduplication payload tests passed.");
 } finally {
   fs.rmSync(temporaryDir, { recursive: true, force: true });

@@ -1,8 +1,16 @@
 name: Update Borderly visa data
 
 on:
+  push:
+    branches: [main]
+    paths: [daily.mjs, official_rule_policies.json, official_rule_evidence.json]
   workflow_dispatch:
     inputs:
+      pinned_source_only:
+        description: "Apply reviewed official rules using the current immutable Passport Index snapshot; do not import the live feed"
+        required: false
+        type: boolean
+        default: false
       accept_official_fingerprints:
         description: "Accept current official and territory page fingerprints after manual review"
         required: false
@@ -68,13 +76,25 @@ jobs:
           if [[ "$ACCEPT_OFFICIAL_FINGERPRINTS" == "true" ]]; then
             node check_territory_sources.mjs --accept
           else
-            node check_territory_sources.mjs
+            node check_territory_sources.mjs || {
+              code=$?
+              [[ "$code" == 3 ]] && grep -qx review_required territory_source_watch_result.txt || exit "$code"
+              echo "review=true" >> "$GITHUB_OUTPUT"
+            }
           fi
 
       - name: Download and build safe visa update
         id: updater
         continue-on-error: true
-        run: node update_visa_data.mjs
+        shell: bash
+        env:
+          PINNED_SOURCE_ONLY: ${{ inputs.pinned_source_only || false }}
+        run: |
+          if [[ "$PINNED_SOURCE_ONLY" == "true" ]]; then
+            node daily.mjs --pinned-source
+          else
+            node daily.mjs
+          fi
 
       - name: Validate complete repository state
         id: validation
@@ -90,6 +110,7 @@ jobs:
           OFFICIAL_EVIDENCE_OUTCOME: ${{ steps.official_evidence.outcome }}
           TERRITORY_AUDIT_OUTCOME: ${{ steps.territory_audit.outcome }}
           UPDATE_OUTCOME: ${{ steps.updater.outcome }}
+          PINNED_SOURCE_ONLY: ${{ inputs.pinned_source_only || false }}
           VALIDATION_OUTCOME: ${{ steps.validation.outcome }}
 
       - name: Upload monitoring evidence
@@ -106,12 +127,63 @@ jobs:
             official_evidence_report.json
             territory_source_watch_candidate.json
             data_quality_review.json
+            bulk_update_review.json
+            blocked_source.json
+            daily_status.json
+            pending_review.json
             monitor_status.json
             monitor_issues.json
 
+      - name: Commit safe data or weekly monitoring status
+        id: publish
+        if: success() && github.ref == 'refs/heads/main' && steps.updater.outcome == 'success' && steps.validation.outcome == 'success' && steps.external_audit.outcome == 'success' && steps.official_audit.outcome == 'success' && steps.official_evidence.outcome == 'success' && steps.territory_audit.outcome == 'success'
+        shell: bash
+        run: |
+          test -s daily_status.json
+          if [[ -f pending_review.json ]]; then git add pending_review.json; fi
+          DATA_UPDATED=false
+          if [[ -f update_result.txt ]] && grep -qx "updated" update_result.txt; then
+            DATA_UPDATED=true
+            git add visa_requirements.json passport_index_source.json version.json releases
+          fi
+
+          STATUS_UPDATED=false
+          if [[ "$(date -u +%u)" == "1" || "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            STATUS_UPDATED=true
+            git add monitor_status.json
+          fi
+
+          FINGERPRINTS_UPDATED=false
+          for fingerprint_file in official_source_fingerprints.json territory_source_fingerprints.json; do
+            if [[ -n "$(git status --porcelain -- "$fingerprint_file")" ]]; then
+              git add "$fingerprint_file"
+              FINGERPRINTS_UPDATED=true
+            fi
+          done
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git diff --cached --quiet; then
+            echo "No safe repository changes to commit."
+            exit 0
+          fi
+
+          if [[ "$DATA_UPDATED" == "true" ]]; then
+            VERSION=$(node -p "require('./version.json').version")
+            git commit -m "Update Borderly visa data to v${VERSION}"
+          elif [[ "$FINGERPRINTS_UPDATED" == "true" ]]; then
+            git commit -m "Accept reviewed official source fingerprints"
+          elif [[ "$STATUS_UPDATED" == "true" ]]; then
+            git commit -m "Update Borderly monitoring status"
+          else
+            git commit -m "Record Borderly review queue"
+          fi
+          git push
+
+
       - name: Create, update or close monitoring issues
-        if: always()
-        continue-on-error: true
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/github-script@v8
         with:
           script: |
@@ -152,6 +224,7 @@ jobs:
                 });
               }
             }
+            if ("${{ steps.publish.outcome }}" !== "success") return;
             for (const existing of monitored) {
               const key = existing.title.match(/^\[Borderly monitor:([^\]]+)\]/)?.[1];
               if (key && !desired.has(key)) {
@@ -164,52 +237,12 @@ jobs:
               }
             }
 
-      - name: Commit safe data or weekly monitoring status
-        if: steps.updater.outcome == 'success' && steps.validation.outcome == 'success'
-        shell: bash
-        run: |
-          DATA_UPDATED=false
-          if [[ -f update_result.txt ]] && grep -qx "updated" update_result.txt; then
-            DATA_UPDATED=true
-            git add visa_requirements.json passport_index_source.json version.json releases
-          fi
-
-          STATUS_UPDATED=false
-          if [[ "$(date -u +%u)" == "1" || "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            STATUS_UPDATED=true
-            git add monitor_status.json
-          fi
-
-          FINGERPRINTS_UPDATED=false
-          for fingerprint_file in official_source_fingerprints.json territory_source_fingerprints.json; do
-            if [[ -n "$(git status --porcelain -- "$fingerprint_file")" ]]; then
-              git add "$fingerprint_file"
-              FINGERPRINTS_UPDATED=true
-            fi
-          done
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          if git diff --cached --quiet; then
-            echo "No safe repository changes to commit."
-            exit 0
-          fi
-
-          if [[ "$DATA_UPDATED" == "true" ]]; then
-            VERSION=$(node -p "require('./version.json').version")
-            git commit -m "Update Borderly visa data to v${VERSION}"
-          elif [[ "$FINGERPRINTS_UPDATED" == "true" ]]; then
-            git commit -m "Accept reviewed official source fingerprints"
-          elif [[ "$STATUS_UPDATED" == "true" ]]; then
-            git commit -m "Update Borderly monitoring status"
-          else
-            git commit -m "Accept reviewed official source fingerprints"
-          fi
-          git push
+      - name: Signal degraded general feed after safe commit
+        if: steps.updater.outcome == 'success'
+        run: node -e "if(require('./daily_status.json').mode !== 'live') process.exit(1)"
 
       - name: Fail workflow after publishing diagnostics
-        if: steps.updater.outcome != 'success' || steps.validation.outcome != 'success'
+        if: always() && (steps.updater.outcome != 'success' || steps.validation.outcome != 'success' || steps.external_audit.outcome != 'success' || steps.official_audit.outcome != 'success' || steps.official_evidence.outcome != 'success' || steps.territory_audit.outcome != 'success' || steps.territory_audit.outputs.review == 'true')
         run: |
-          echo "Updater or repository validation failed. Diagnostics and issues were published."
+          echo "Update, validation or monitoring needs attention. Check step outcomes."
           exit 1

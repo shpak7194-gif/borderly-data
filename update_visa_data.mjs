@@ -1,3 +1,4 @@
+import {createHash as digestFactory} from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -988,22 +989,45 @@ function hasManualOverride(rule) {
   return isProtectedOfficialRule(rule);
 }
 
-async function loadUpstream() {
+async function loadUpstream(version, stored) {
+  if (process.argv.includes("--pinned-source")) {
+    if (process.env.UPSTREAM_FILE) {
+      throw new Error("--pinned-source cannot be combined with UPSTREAM_FILE");
+    }
+    const snapshot = version.sourceSnapshots?.["passport-index-data"];
+    const storedSnapshot = stored.sourceSnapshots?.["passport-index-data"];
+    if (!snapshot || !storedSnapshot ||
+        JSON.stringify(snapshot) !== JSON.stringify(storedSnapshot) ||
+        !/^releases\/passport_index_source_v[1-9]\d*\.json$/.test(snapshot.file)) {
+      throw new Error("Pinned source metadata is missing or inconsistent");
+    }
+    const immutableText = fs.readFileSync(snapshot.file, "utf8");
+    const source = JSON.parse(immutableText);
+    const canonical = canonicalPassportIndexText(source);
+    const actual = buildPassportIndexSnapshotMetadata({
+      text: immutableText, updated: snapshot.updated, source, file: snapshot.file,
+    });
+    if (canonical !== immutableText || JSON.stringify(actual) !== JSON.stringify(snapshot)) {
+      throw new Error("Pinned source snapshot failed integrity validation");
+    }
+    console.log("Pinned source mode: checked immutable snapshot; live general feed not applied.");
+    return source;
+  }
   if (process.env.UPSTREAM_FILE) {
+    if (!fs.existsSync(process.env.UPSTREAM_FILE))
+      throw Object.assign(new Error("Fixture unavailable"), {exitCode:43});
     return readJson(process.env.UPSTREAM_FILE);
   }
-
-  const response = await fetch(PASSPORT_INDEX_SOURCE_URL, {
-    headers: {
-      Accept: "application/json",
-      "User-Agent": "Borderly-Data-Updater",
-    },
-  });
-
-  if (!response.ok) {
-    throw new Error(`Upstream download failed: HTTP ${response.status}`);
+  let response;
+  try {
+    response = await fetch(PASSPORT_INDEX_SOURCE_URL, {
+      signal: AbortSignal.timeout(30000),
+      headers: {Accept:"application/json","User-Agent":"Borderly-Data-Updater"},
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+  } catch (cause) {
+    throw Object.assign(new Error("Upstream unavailable",{cause}),{exitCode:43});
   }
-
   return await response.json();
 }
 
@@ -1047,13 +1071,69 @@ function validateDatabase(database, manualSnapshot) {
   }
 }
 
+// A review artifact is not a release and never participates in publication.
+function writeBulkReview({ stored, next, changedRules, passportIndexSnapshot, qualityPolicy }) {
+  const changes = [];
+  const byDestination = {};
+  const before = stored.passports ?? {};
+  const after = next.passports ?? {};
+  for (const passportId of new Set([...Object.keys(before), ...Object.keys(after)])) {
+    const oldRow = before[passportId] ?? {};
+    const newRow = after[passportId] ?? {};
+    for (const destinationId of new Set([...Object.keys(oldRow), ...Object.keys(newRow)])) {
+      const oldRule = oldRow[destinationId];
+      const newRule = newRow[destinationId];
+      if (JSON.stringify(oldRule) === JSON.stringify(newRule)) continue;
+      const category = oldRule?.status !== newRule?.status;
+      const duration = oldRule?.days !== newRule?.days;
+      const type = !oldRule ? "added" : !newRule ? "removed" :
+        category ? "category" : duration ? "duration" : "metadata";
+      const destinationIso2 = NUMERIC_TO_ISO2[destinationId] ?? destinationId;
+      byDestination[destinationIso2] = (byDestination[destinationIso2] ?? 0) + 1;
+      changes.push({
+        passport: NUMERIC_TO_ISO2[passportId] ?? passportId,
+        destination: destinationIso2, type,
+        before: oldRule ?? null, after: newRule ?? null,
+      });
+    }
+  }
+  const candidateSafety = compareCandidateSafety({
+    before: stored, after: next, destinationManifest, baseDir: process.cwd(),
+  });
+  const counts = {};
+  for (const change of changes) counts[change.type] = (counts[change.type] ?? 0) + 1;
+  const hash = value => digestFactory("sha256").update(JSON.stringify(value)).digest("hex");
+  const groups = {};
+  for (const change of changes) {
+    change.id = hash(change);
+    change.priority = ["category","added","removed"].includes(change.type) ? 1 :
+      change.type === "duration" ? 2 : 3;
+    (groups[change.destination] ??= []).push(change.id);
+  }
+  changes.sort((a,b) => a.priority-b.priority || a.id.localeCompare(b.id));
+  const baseline = readJson("version.json").databaseSha256;
+  const queueId = hash([baseline,passportIndexSnapshot.sha256,changes.map(c=>c.id)]);
+  const reasons = [...candidateSafety.errors];
+  if (changedRules > MAX_CHANGED_RULES) reasons.push(changedRules+" > "+MAX_CHANGED_RULES);
+  writeJsonFile("bulk_update_review.json", {
+    queueId, baseline, groups, reasons,
+    schemaVersion: 1, generatedAt: todayIso(), published: false,
+    currentVersion: stored.dataVersion, sourceSnapshot: passportIndexSnapshot,
+    updaterChangedRules: changedRules, updaterLimit: MAX_CHANGED_RULES,
+    candidateLimits: qualityPolicy.candidateLimits, candidateSafety,
+    counts, byDestination, changes,
+  });
+}
+
 async function main() {
+
+  fs.rmSync("update_result.txt", { force: true });
   const databasePath = path.resolve(DATABASE_FILE);
   const versionPath = path.resolve(VERSION_FILE);
   const stored = readJson(databasePath);
   const version = readJson(versionPath);
   const { policy: qualityPolicy } = loadQualityArtifacts(process.cwd());
-  const upstream = await loadUpstream();
+  const upstream = await loadUpstream(version, stored);
   const upstreamText = canonicalPassportIndexText(upstream);
   const proposedSnapshot = buildPassportIndexSnapshotMetadata({
     text: upstreamText,
@@ -1224,6 +1304,8 @@ async function main() {
         const { policy, inspection } = officialPolicyItem;
         let desiredRule = currentRule;
 
+        if (inspection.state === "expired" && process.env.OFFICIAL_CHECKS_OFFLINE === "1")
+          throw new Error("Expired policy requires review: "+policy.id);
         if (inspection.state === "released" || inspection.state === "expired") {
           desiredRule = sameRule(currentRule, normalized)
             ? normalized
@@ -1602,10 +1684,20 @@ async function main() {
   if (missingRules > 500) {
     throw new Error(`Too many source rules are missing: ${missingRules}`);
   }
-  if (changedRules > MAX_CHANGED_RULES) {
-    throw new Error(
-      `Safety stop: ${changedRules} rules changed at once (limit ${MAX_CHANGED_RULES})`
-    );
+  const candidateSafety = compareCandidateSafety({
+    before: stored,
+    after: next,
+    destinationManifest,
+    baseDir: process.cwd(),
+  });
+
+  const budgetOnly = !candidateSafety.ok && candidateSafety.errors.every(e =>
+    /^(Safety-budget|Per-passport|Per-destination) category changes /.test(e));
+  if (changedRules > MAX_CHANGED_RULES || budgetOnly) {
+    writeBulkReview({ stored, next, changedRules, passportIndexSnapshot, qualityPolicy });
+    fs.writeFileSync("blocked_source.json", upstreamText);
+    throw Object.assign(new Error("Safety stop: "+changedRules+" changes. "+
+      candidateSafety.errors.join(", ")),{exitCode:42});
   }
 
   if (officialChecks.length !== officialWatches.length) {
@@ -1638,13 +1730,6 @@ async function main() {
     baseDir: process.cwd(),
     today: todayIso(),
   });
-  const candidateSafety = compareCandidateSafety({
-    before: stored,
-    after: next,
-    destinationManifest,
-    baseDir: process.cwd(),
-  });
-
   const qualityReview = {
     schemaVersion: 1,
     generatedAt: todayIso(),
@@ -1658,6 +1743,7 @@ async function main() {
   writeJsonFile("data_quality_review.json", qualityReview);
 
   if (!qualityAudit.ok || !candidateSafety.ok) {
+    writeBulkReview({ stored, next, changedRules, passportIndexSnapshot, qualityPolicy });
     writeJsonFile("visa_requirements.candidate.json", next);
     const problems = [
       ...qualityAudit.errors,
@@ -1836,5 +1922,5 @@ async function main() {
 
 main().catch((error) => {
   console.error(error?.stack || error);
-  process.exit(1);
+  process.exit(error.exitCode ?? 1);
 });

@@ -391,6 +391,68 @@
         "inPersonStepRequired": false,
         "rationale": "The Russian Foreign Ministry states that UAE passport holders enter without a visa for up to 90 days."
       }
+    },
+    {
+      "id": "me-visa-regime-november-2026-evidence",
+      "policyId": "me-visa-regime-november-2026",
+      "verificationStatus": "verified",
+      "passportNumerics": [
+        "112",
+        "156",
+        "643",
+        "682",
+        "792"
+      ],
+      "destinationNumeric": "499",
+      "rule": {
+        "status": "visa required"
+      },
+      "validFrom": "2026-11-01",
+      "source": {
+        "authority": "Ministry of Foreign Affairs of Montenegro",
+        "publisherType": "destination-foreign-ministry",
+        "tier": 1,
+        "url": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa",
+        "language": "en",
+        "checkedAt": "2026-12-30",
+        "contentDate": "2026-07-27",
+        "collectionMethod": "manual-review"
+      },
+      "quoteFragments": [
+        "Belarus, China, Russia, Saudi Arabia and Türkiye",
+        "will require a visa to enter Montenegro as of 1 November 2026"
+      ],
+      "requiredEvidenceTermGroups": [
+        [
+          "belarus"
+        ],
+        [
+          "china"
+        ],
+        [
+          "russia"
+        ],
+        [
+          "saudi arabia"
+        ],
+        [
+          "türkiye"
+        ],
+        [
+          "require a visa"
+        ],
+        [
+          "1 november 2026"
+        ]
+      ],
+      "quoteSha256": "33494882f7ae3541ae8552dee3095f4501d206345b61dec6a10386b3e5aa416b",
+      "classification": {
+        "freedomOfMovement": false,
+        "preTravelAction": "in-person-visa",
+        "issuedAt": "before-travel",
+        "inPersonStepRequired": true,
+        "rationale": "MFA confirms the ordinary-passport visa requirement and consular/VFS applications; electronic visas are a planned future system. See October service notice for exceptions."
+      }
     }
   ]
 }

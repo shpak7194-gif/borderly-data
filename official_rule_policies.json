@@ -347,6 +347,40 @@
       "releasePatterns": [],
       "verifiedAt": "2026-08-11",
       "note": "Visa category only. The separate ruID pre-entry declaration is stored in entry_requirements.json and must not convert this pair to ETA."
+    },
+    {
+      "id": "me-visa-regime-november-2026",
+      "label": "Montenegro — visa requirement effective 1 November 2026",
+      "passportNumerics": [
+        "112",
+        "156",
+        "643",
+        "682",
+        "792"
+      ],
+      "destinationNumeric": "499",
+      "rule": {
+        "status": "visa required"
+      },
+      "source": "Ministry of Foreign Affairs of Montenegro",
+      "sourceUrl": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa",
+      "sourceUrls": [
+        "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa",
+        "https://www.gov.me/clanak/izmjene-viznog-rezima-koje-se-primjenjuju-od-1-novembra-2026-godine-servisne-informacije"
+      ],
+      "pageMarkers": [
+        "Belarus, China, Russia, Saudi Arabia and Türkiye",
+        "1 November 2026"
+      ],
+      "activePatterns": [
+        "will require a visa to enter montenegro as of 1 november 2026"
+      ],
+      "releasePatterns": [
+        "decree amending the decree on the visa regime has been revoked"
+      ],
+      "validFrom": "2026-11-01",
+      "verifiedAt": "2026-12-30",
+      "note": "Ordinary-passport short-stay entry requires a visa from 2026-11-01. Exceptions include eligible valid visas or residence permits (Schengen, Australia, Japan, Canada, New Zealand, Ireland, USA, UK), for up to 30 days or shorter remaining validity. See MFA service notice of 2026-10-31."
     }
   ]
 }

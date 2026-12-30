@@ -50,3 +50,20 @@ console.log(
     `${result.coveredPairs.size}/${activePolicyPairs} active policy pairs; ` +
     `${missingEvidencePairs} policy pairs remain in the explicit evidence backlog.`
 );
+
+for (const policy of activePolicies) {
+  for (const passport of policy.passportNumerics) {
+    const pair = passport + ":" + policy.destinationNumeric;
+    if (!result.coveredPairs.has(pair)) throw new Error("Missing official evidence for " + pair);
+  }
+}
+if (process.argv.includes("--compare-baseline")) {
+  const baseline = readJson(process.argv.at(-1));
+  for (const entry of result.entries.filter(e => e.active && e.freshness.state !== "fresh")) {
+    for (const id of entry.passportNumerics) {
+      const rule = db => JSON.stringify(db.passports[id]?.[entry.destinationNumeric]);
+      if (rule(baseline) !== rule(database))
+        throw new Error("New official changes require fresh evidence: " + entry.id);
+    }
+  }
+}

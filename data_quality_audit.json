@@ -1,13 +1,13 @@
 {
   "ok": true,
   "mode": "accuracy-first",
-  "checkedAt": "2026-08-14",
+  "checkedAt": "2026-12-30",
   "errors": [],
   "warnings": [],
   "metrics": {
     "passports": 199,
     "destinations": 248,
-    "officialProtectedPairs": 47,
+    "officialProtectedPairs": 52,
     "regressionRules": 9,
     "freedomRules": 1142,
     "freedomRegistryPairs": 1142,
