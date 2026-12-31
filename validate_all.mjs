@@ -51,4 +51,6 @@ for (const script of scripts) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
+const travelTests = spawnSync("python3", ["-B", "test_travel_compare.py"], {stdio:"inherit"});
+if (travelTests.status !== 0) process.exit(travelTests.status ?? 1);
 console.log("\nAll Borderly data checks passed.");

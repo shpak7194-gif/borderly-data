@@ -109,3 +109,12 @@ arrival, `e-visa` stays eVisa, `visa required` stays visa required, and
 `no admission` becomes Borderly's canonical `entry restricted`. Arrival cards
 and travel declarations are separate non-visa records and never participate in
 this mapping.
+
+## TravelRequirements comparison
+
+TravelRequirements.info — Entry Requirements Dataset,
+AXG Sp. z o.o., https://travelrequirements.info/data/ (CC BY 4.0)
+
+[Licence](https://creativecommons.org/licenses/by/4.0/) · [Dataset and notice](https://github.com/travel-requirements/entry-requirements)
+
+Borderly maps categories and compares the original JSON and CSV distributions against its own current rules and review queue. This is a separate read-only research report. The linked government pages retain their own terms. No endorsement is implied.
