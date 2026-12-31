@@ -405,6 +405,75 @@
       ],
       "releasePatterns": [],
       "note": "Ordinary passport, tourism only. Check QazETA separately. Until 30 June 2027 lack of authorization alone does not justify refusal. From 1 July 2027 mandatory for covered travellers. https://www.gov.kz/org/mfa-athens/activities/77514?lang=ru&parentId=5551"
+    },
+    {
+      "id": "me-tourism-azerbaijan",
+      "label": "Montenegro tourist visa — azerbaijan",
+      "passportNumerics": [
+        "31"
+      ],
+      "destinationNumeric": "499",
+      "rule": {
+        "status": "visa required"
+      },
+      "source": "Ministry of Foreign Affairs of Montenegro",
+      "sourceUrl": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/azerbaijan",
+      "verifiedAt": "2026-12-31",
+      "pageMarkers": [
+        "Visa regime",
+        "azerbaijan"
+      ],
+      "activePatterns": [
+        "citizens of the republic of azerbaijan need a visa to enter, transit through the territory, and stay in montenegro."
+      ],
+      "releasePatterns": [],
+      "note": "Ordinary passport, short-stay tourism. Check exceptions for eligible visas or residence permits, including Schengen, US, UK and Ireland. Maximum 30 days or shorter remaining validity. Confirm document eligibility with Montenegro MFA."
+    },
+    {
+      "id": "me-tourism-bahrain",
+      "label": "Montenegro tourist visa — bahrain",
+      "passportNumerics": [
+        "48"
+      ],
+      "destinationNumeric": "499",
+      "rule": {
+        "status": "visa required"
+      },
+      "source": "Ministry of Foreign Affairs of Montenegro",
+      "sourceUrl": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/bahrain",
+      "verifiedAt": "2026-12-31",
+      "pageMarkers": [
+        "Visa regime",
+        "bahrain"
+      ],
+      "activePatterns": [
+        "citizens of the kingdom of bahrain are required to obtain a visa to enter and stay in the territory of montenegro."
+      ],
+      "releasePatterns": [],
+      "note": "Ordinary passport, short-stay tourism. Check exceptions for eligible visas or residence permits, including Schengen, US, UK and Ireland. Maximum 30 days or shorter remaining validity. Confirm document eligibility with Montenegro MFA."
+    },
+    {
+      "id": "me-tourism-qatar",
+      "label": "Montenegro tourist visa — qatar",
+      "passportNumerics": [
+        "634"
+      ],
+      "destinationNumeric": "499",
+      "rule": {
+        "status": "visa required"
+      },
+      "source": "Ministry of Foreign Affairs of Montenegro",
+      "sourceUrl": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/qatar",
+      "verifiedAt": "2026-12-31",
+      "pageMarkers": [
+        "Visa regime",
+        "qatar"
+      ],
+      "activePatterns": [
+        "citizens of the qatar are required to obtain a visa to enter and stay in the territory of montenegro."
+      ],
+      "releasePatterns": [],
+      "note": "Ordinary passport, short-stay tourism. Check exceptions for eligible visas or residence permits, including Schengen, US, UK and Ireland. Maximum 30 days or shorter remaining validity. Confirm document eligibility with Montenegro MFA."
     }
   ]
 }

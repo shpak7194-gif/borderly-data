@@ -1,6 +1,6 @@
 {
-  "queueId": "31432f10defa313d5e5e558ddf9cd2c055b9fbb61bb862b2e1d906557b9c017e",
-  "baseline": "1988f5624f469070b97acbdc26d06b461996277067946b0239c970953e514df8",
+  "queueId": "a28fc541d8d8405fb64f8bc6cdd2560ee6557ad403e67a1fa32d839d76e5e683",
+  "baseline": "b06dc23098a95c400739ada90cc2a22a5fec3d946d7be262353e3519af713a58",
   "groups": {
     "AO": [
       "909da7cdc4869d89620b47cd68aaa40aa195cb908d0314295817ab5c8e7a575b",
@@ -2659,11 +2659,6 @@
     "MV": [
       "4877e991f86ee6002e8686d1e1f973f15413c3b58ce40e5f6cddd56700fac3f7"
     ],
-    "ME": [
-      "0fd821dcbc315fed2e3cd4706f703d07f19c0ed297303bb326af0a73c4feec10",
-      "133386c68f90d7531726af693da5b2b313f7975bf0a0097b2aedf9e267551544",
-      "f1f9f8146d659ba67af824dd9b30f430951a0925095c25c088357e5ac153cba8"
-    ],
     "QA": [
       "bf53ca9a34faa3ba82f858d75252eda00ffce01438a2af735f2633ba58f956be",
       "35960ddfa583b50495155a994700fa6808677baa441178df2e01756767dcf3a8",
@@ -3057,18 +3052,18 @@
     ]
   },
   "reasons": [
-    "Safety-budget category changes 2593 exceed limit 250",
-    "Per-passport category changes 21 exceed limit 12",
+    "Safety-budget category changes 2590 exceed limit 250",
+    "Per-passport category changes 20 exceed limit 12",
     "Per-destination category changes 198 exceed limit 30",
-    "2839 > 2500"
+    "2836 > 2500"
   ],
   "schemaVersion": 1,
   "published": false,
-  "currentVersion": 19,
+  "currentVersion": 20,
   "sourceSnapshot": {
     "schemaVersion": 1,
     "sourceId": "passport-index-data",
-    "file": "releases/passport_index_source_v20.json",
+    "file": "releases/passport_index_source_v21.json",
     "sourceUrl": "https://raw.githubusercontent.com/imorte/passport-index-data/refs/heads/main/passport-index.json",
     "sourceRepository": "https://github.com/imorte/passport-index-data",
     "sha256": "6bf019a1937356e3336cbcd643d36fdae00b073af46ffbf53e58784fd31aa76d",
@@ -3076,7 +3071,7 @@
     "passportCount": 199,
     "ruleCount": 39402
   },
-  "updaterChangedRules": 2839,
+  "updaterChangedRules": 2836,
   "updaterLimit": 2500,
   "candidateLimits": {
     "maxTotalCategoryChanges": 250,
@@ -3089,15 +3084,15 @@
   "candidateSafety": {
     "ok": false,
     "errors": [
-      "Safety-budget category changes 2593 exceed limit 250",
-      "Per-passport category changes 21 exceed limit 12",
+      "Safety-budget category changes 2590 exceed limit 250",
+      "Per-passport category changes 20 exceed limit 12",
       "Per-destination category changes 198 exceed limit 30"
     ],
     "metrics": {
-      "categoryChanges": 2603,
-      "safetyBudgetChanges": 2593,
+      "categoryChanges": 2600,
+      "safetyBudgetChanges": 2590,
       "certifiedTerritoryChanges": 10,
-      "maxPerPassport": 21,
+      "maxPerPassport": 20,
       "maxPerDestination": 198,
       "unverifiedCategoryChanges": 0,
       "unverifiedRestrictiveChanges": 0,
@@ -4491,21 +4486,6 @@
         "authoritative": true
       },
       {
-        "key": "31:499",
-        "passportId": "31",
-        "destinationId": "499",
-        "destinationIso2": "ME",
-        "sourceKind": "passport-index-core",
-        "before": {
-          "status": "visa free",
-          "days": 90
-        },
-        "after": {
-          "status": "visa required"
-        },
-        "authoritative": true
-      },
-      {
         "key": "31:554",
         "passportId": "31",
         "destinationId": "554",
@@ -5304,21 +5284,6 @@
         "after": {
           "status": "e-visa",
           "days": 30
-        },
-        "authoritative": true
-      },
-      {
-        "key": "48:499",
-        "passportId": "48",
-        "destinationId": "499",
-        "destinationIso2": "ME",
-        "sourceKind": "passport-index-core",
-        "before": {
-          "status": "visa free",
-          "days": 90
-        },
-        "after": {
-          "status": "visa required"
         },
         "authoritative": true
       },
@@ -6831,11 +6796,42 @@
           "days": 60
         },
         "authoritative": true
+      },
+      {
+        "key": "72:364",
+        "passportId": "72",
+        "destinationId": "364",
+        "destinationIso2": "IR",
+        "sourceKind": "passport-index-core",
+        "before": {
+          "status": "visa on arrival",
+          "days": 30
+        },
+        "after": {
+          "status": "e-visa"
+        },
+        "authoritative": true
+      },
+      {
+        "key": "72:418",
+        "passportId": "72",
+        "destinationId": "418",
+        "destinationIso2": "LA",
+        "sourceKind": "passport-index-core",
+        "before": {
+          "status": "visa on arrival",
+          "days": 30
+        },
+        "after": {
+          "status": "e-visa",
+          "days": 30
+        },
+        "authoritative": true
       }
     ]
   },
   "counts": {
-    "category": 2603,
+    "category": 2600,
     "duration": 246
   },
   "byDestination": {
@@ -6870,7 +6866,6 @@
     "GD": 12,
     "JO": 4,
     "MV": 1,
-    "ME": 3,
     "QA": 3,
     "TZ": 4,
     "KG": 28,
@@ -9468,20 +9463,6 @@
       "priority": 1
     },
     {
-      "passport": "AZ",
-      "destination": "ME",
-      "type": "category",
-      "before": {
-        "status": "visa free",
-        "days": 90
-      },
-      "after": {
-        "status": "visa required"
-      },
-      "id": "0fd821dcbc315fed2e3cd4706f703d07f19c0ed297303bb326af0a73c4feec10",
-      "priority": 1
-    },
-    {
       "passport": "BE",
       "destination": "KZ",
       "type": "category",
@@ -10093,20 +10074,6 @@
         "days": 30
       },
       "id": "13222fbbf1093c042f2c87fbf4ef4b5323867cf85f2ed1715ae6fdea1c561450",
-      "priority": 1
-    },
-    {
-      "passport": "BH",
-      "destination": "ME",
-      "type": "category",
-      "before": {
-        "status": "visa free",
-        "days": 90
-      },
-      "after": {
-        "status": "visa required"
-      },
-      "id": "133386c68f90d7531726af693da5b2b313f7975bf0a0097b2aedf9e267551544",
       "priority": 1
     },
     {
@@ -41352,20 +41319,6 @@
         "status": "e-visa"
       },
       "id": "f1d6814ee6d5e92c6cecb25b4970d1119002d8b7aef8c48e9eac8eabd9e88a9b",
-      "priority": 1
-    },
-    {
-      "passport": "QA",
-      "destination": "ME",
-      "type": "category",
-      "before": {
-        "status": "visa free",
-        "days": 90
-      },
-      "after": {
-        "status": "visa required"
-      },
-      "id": "f1f9f8146d659ba67af824dd9b30f430951a0925095c25c088357e5ac153cba8",
       "priority": 1
     },
     {

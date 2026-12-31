@@ -762,6 +762,138 @@
         "inPersonStepRequired": false,
         "rationale": "Column N and the bilateral tourism agreement confirm 60 days. QazETA transitional notice checked separately."
       }
+    },
+    {
+      "id": "me-tourism-azerbaijan-evidence",
+      "policyId": "me-tourism-azerbaijan",
+      "verificationStatus": "verified",
+      "passportNumerics": [
+        "31"
+      ],
+      "destinationNumeric": "499",
+      "rule": {
+        "status": "visa required"
+      },
+      "source": {
+        "authority": "Ministry of Foreign Affairs of Montenegro",
+        "publisherType": "destination-foreign-ministry",
+        "tier": 1,
+        "url": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/azerbaijan",
+        "language": "en",
+        "checkedAt": "2026-12-31",
+        "collectionMethod": "structured-official-page"
+      },
+      "quoteFragments": [
+        "Citizens of the Republic of Azerbaijan need a visa to enter, transit through the territory, and stay in Montenegro."
+      ],
+      "quoteSha256": "ff39bdaf812f792d800f4d992284c2cb5e9716efe30d1dd062d28ecc37aca6f1",
+      "requiredEvidenceTermGroups": [
+        [
+          "azerbaijan"
+        ],
+        [
+          "visa to enter"
+        ]
+      ],
+      "supportingSources": [
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026SC0694",
+        "https://www.gov.me/en/article/visas-and-visa-regime"
+      ],
+      "classification": {
+        "freedomOfMovement": false,
+        "preTravelAction": "in-person-visa",
+        "issuedAt": "before-travel",
+        "inPersonStepRequired": true,
+        "rationale": "Country-specific MFA notice requires a visa and identifies a VFS centre. EU 2026 report confirms withdrawal of the former waiver. Ordinary passport, short-stay tourism. Check exceptions for eligible visas or residence permits, including Schengen, US, UK and Ireland. Maximum 30 days or shorter remaining validity. Confirm document eligibility with Montenegro MFA."
+      }
+    },
+    {
+      "id": "me-tourism-bahrain-evidence",
+      "policyId": "me-tourism-bahrain",
+      "verificationStatus": "verified",
+      "passportNumerics": [
+        "48"
+      ],
+      "destinationNumeric": "499",
+      "rule": {
+        "status": "visa required"
+      },
+      "source": {
+        "authority": "Ministry of Foreign Affairs of Montenegro",
+        "publisherType": "destination-foreign-ministry",
+        "tier": 1,
+        "url": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/bahrain",
+        "language": "en",
+        "checkedAt": "2026-12-31",
+        "collectionMethod": "structured-official-page"
+      },
+      "quoteFragments": [
+        "Citizens of the Kingdom of Bahrain are required to obtain a visa to enter and stay in the territory of Montenegro."
+      ],
+      "quoteSha256": "8b5639a6d03dd29bf6b6c72c5a1fe676249f7642f8c0133e836995aeb30247ba",
+      "requiredEvidenceTermGroups": [
+        [
+          "bahrain"
+        ],
+        [
+          "visa to enter"
+        ]
+      ],
+      "supportingSources": [
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026SC0694",
+        "https://www.gov.me/en/article/visas-and-visa-regime"
+      ],
+      "classification": {
+        "freedomOfMovement": false,
+        "preTravelAction": "in-person-visa",
+        "issuedAt": "before-travel",
+        "inPersonStepRequired": true,
+        "rationale": "Country-specific MFA notice requires a visa and identifies a VFS centre. EU 2026 report confirms withdrawal of the former waiver. Ordinary passport, short-stay tourism. Check exceptions for eligible visas or residence permits, including Schengen, US, UK and Ireland. Maximum 30 days or shorter remaining validity. Confirm document eligibility with Montenegro MFA."
+      }
+    },
+    {
+      "id": "me-tourism-qatar-evidence",
+      "policyId": "me-tourism-qatar",
+      "verificationStatus": "verified",
+      "passportNumerics": [
+        "634"
+      ],
+      "destinationNumeric": "499",
+      "rule": {
+        "status": "visa required"
+      },
+      "source": {
+        "authority": "Ministry of Foreign Affairs of Montenegro",
+        "publisherType": "destination-foreign-ministry",
+        "tier": 1,
+        "url": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/qatar",
+        "language": "en",
+        "checkedAt": "2026-12-31",
+        "collectionMethod": "structured-official-page"
+      },
+      "quoteFragments": [
+        "Citizens of the Qatar are required to obtain a visa to enter and stay in the territory of Montenegro."
+      ],
+      "quoteSha256": "e19a1dbf652cd8a569df5e3bd8750452e6e0d03b57d89a65a07940d84ea1f69a",
+      "requiredEvidenceTermGroups": [
+        [
+          "qatar"
+        ],
+        [
+          "visa to enter"
+        ]
+      ],
+      "supportingSources": [
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026SC0694",
+        "https://www.gov.me/en/article/visas-and-visa-regime"
+      ],
+      "classification": {
+        "freedomOfMovement": false,
+        "preTravelAction": "in-person-visa",
+        "issuedAt": "before-travel",
+        "inPersonStepRequired": true,
+        "rationale": "Country-specific MFA notice requires a visa and identifies a VFS centre. EU 2026 report confirms withdrawal of the former waiver. Ordinary passport, short-stay tourism. Check exceptions for eligible visas or residence permits, including Schengen, US, UK and Ireland. Maximum 30 days or shorter remaining validity. Confirm document eligibility with Montenegro MFA."
+      }
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "source": "Borderly Visa Data",
   "sourceUrl": "https://github.com/shpak7194-gif/borderly-data",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "passports": {
     "4": {
       "8": {
@@ -7061,8 +7061,13 @@
         "days": 90
       },
       "499": {
-        "status": "visa free",
-        "days": 90
+        "status": "visa required",
+        "officialPolicyId": "me-tourism-azerbaijan",
+        "source": "Ministry of Foreign Affairs of Montenegro",
+        "sourceUrl": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/azerbaijan",
+        "sourceType": "official",
+        "updated": "2026-12-31",
+        "note": "Ordinary passport, short-stay tourism. Check exceptions for eligible visas or residence permits, including Schengen, US, UK and Ireland. Maximum 30 days or shorter remaining validity. Confirm document eligibility with Montenegro MFA."
       },
       "500": {
         "status": "e-visa",
@@ -12828,8 +12833,13 @@
         "status": "e-visa"
       },
       "499": {
-        "status": "visa free",
-        "days": 90
+        "status": "visa required",
+        "officialPolicyId": "me-tourism-bahrain",
+        "source": "Ministry of Foreign Affairs of Montenegro",
+        "sourceUrl": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/bahrain",
+        "sourceType": "official",
+        "updated": "2026-12-31",
+        "note": "Ordinary passport, short-stay tourism. Check exceptions for eligible visas or residence permits, including Schengen, US, UK and Ireland. Maximum 30 days or shorter remaining validity. Confirm document eligibility with Montenegro MFA."
       },
       "500": {
         "status": "e-visa",
@@ -161292,8 +161302,13 @@
         "days": 90
       },
       "499": {
-        "status": "visa free",
-        "days": 90
+        "status": "visa required",
+        "officialPolicyId": "me-tourism-qatar",
+        "source": "Ministry of Foreign Affairs of Montenegro",
+        "sourceUrl": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/qatar",
+        "sourceType": "official",
+        "updated": "2026-12-31",
+        "note": "Ordinary passport, short-stay tourism. Check exceptions for eligible visas or residence permits, including Schengen, US, UK and Ireland. Maximum 30 days or shorter remaining validity. Confirm document eligibility with Montenegro MFA."
       },
       "500": {
         "status": "e-visa",
@@ -220182,7 +220197,7 @@
     "unverifiedCategoryChanges": "quarantined",
     "freedomPolicy": "closed-registry",
     "territoryAuditVersion": 2,
-    "territoryAuditDate": "2026-12-30",
+    "territoryAuditDate": "2026-12-31",
     "officialTerritoryMatrices": 25,
     "pendingTerritoryAudits": 0,
     "visaStatusAuthority": "published-database-only",
@@ -220191,7 +220206,7 @@
     "commercialSourcesOnly": true
   },
   "schemaVersion": 1,
-  "dataVersion": 19,
+  "dataVersion": 20,
   "provenance": {
     "schemaVersion": 1,
     "destinationSourceIds": {
