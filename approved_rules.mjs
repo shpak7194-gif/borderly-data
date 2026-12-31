@@ -42,6 +42,7 @@ export function decide(today,current,exists,verified){
 
 // This is an allowlist of reviewed outcomes. Never copy a status from a feed.
 export async function activate(){
+  await (await import('./mission_rules.mjs')).activateMissions(download,new Date().toISOString().slice(0,10));
   const read=f=>JSON.parse(fs.readFileSync(f));
   const pf='official_rule_policies.json',ef='official_rule_evidence.json';
   const p=read(pf),e=read(ef);

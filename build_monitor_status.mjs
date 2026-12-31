@@ -69,6 +69,15 @@ if(activation && (!["activate","retained"].includes(activation.state) ||
     [activation.id,activation.state,activation.reviewBy,...(activation.links??[])].join("\n")));
 }
 
+const missions=readOptionalJson("mission_checks.json");
+if(Array.isArray(missions)){
+  const conflicts=missions.filter(m=>!["activate","retained"].includes(m.state));
+  if(conflicts.length)issues.push(issue("mission-review","Перепроверить страновые страницы МИД",
+    conflicts.map(m=>m.id+" "+m.state+" "+m.url).join("\n")));
+}
+const deadlines=(analysis?.waivers??[]).filter(w=>Date.parse(w.end)-Date.parse(checkedAt)<=45*86400000);
+if(deadlines.length)issues.push(issue("temporary-waivers","Азербайджан — сроки временных исключений",
+  deadlines.map(w=>w.passport+" — "+w.end+", до "+w.entries+" въездов по "+w.days+" дней").join("\n")));
 const failedAuditSteps = [
   ["external", externalAuditOutcome, external],
   ["official", officialAuditOutcome, official],

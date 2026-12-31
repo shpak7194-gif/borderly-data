@@ -120,7 +120,8 @@ const args = {
 };
 const validation = validateOfficialEvidenceRegistry(args);
 assert.equal(validation.ok, true, validation.errors.join("\n"));
-const added = Number(officialRulePolicies.policies.some(p=>p.id==="kz-do-ordinary-tourism"));
+const added = officialRulePolicies.policies.filter(p=>p.id==="kz-do-ordinary-tourism"||
+  ["me-tourism-azerbaijan","me-tourism-bahrain","me-tourism-qatar"].includes(p.id)).length;
 assert.equal(validation.entries.length, 11+added);
 assert.equal(validation.coveredPairs.size, 52+added);
 const montenegro = officialRulePolicies.policies.find(p => p.id === "me-visa-regime-november-2026");

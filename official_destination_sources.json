@@ -558,6 +558,28 @@
       ],
       "refreshEveryDays": 1,
       "autoApply": false
+    },
+    {
+      "id": "az-waivers",
+      "label": "Azerbaijan — temporary waivers",
+      "authority": "Ministry of Foreign Affairs of Azerbaijan",
+      "sourcePriority": 1,
+      "destinationIso2": [
+        "AZ"
+      ],
+      "urls": [
+        "https://mfa.gov.az/en/category/visa/visa-free-countries"
+      ],
+      "requiredMarkerGroups": [
+        [
+          "ordinary passport holders"
+        ],
+        [
+          "visa-free regime"
+        ]
+      ],
+      "refreshEveryDays": 1,
+      "autoApply": false
     }
   ]
 }

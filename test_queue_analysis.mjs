@@ -26,7 +26,7 @@ assert.equal(checkQuotes(e,null).state,'unavailable');
 const queue={changes:[{destination:'KZ',passport:'XX',before:{status:'visa free',days:30},after:{status:'eta',days:30}}]};
 const before=structuredClone(queue);
 const run=trusted=>analyze(queue,{destinations:[{iso2:'XX',name:'Example'}]},
-  [{id:'kz-ordinary',destinationIso2:['KZ'],trusted,fetched:{html,normalizedText:clean(html)}}]);
+  [{id:'kz-ordinary',destinationIso2:['KZ'],trusted,fetched:{html,normalizedText:clean(html)}}],'2026-12-31');
 assert.equal(run(false).destinations[0].signals.length,0);
 assert(run(true).destinations[0].signals[0].matchesCurrent);
 assert(!run(true).destinations[0].signals[0].matchesProposal);
@@ -38,3 +38,11 @@ const la='Who can apply for Lao eVisa<table>'+row(['Albania','Andorra',...list.s
 assert(laoList(la).has('albania'));
 assert(!laoList(la+la).size);
 assert(!laoList(la.replace('apply','not apply')).size);
+
+import {temporaryWaivers} from './queue_analysis.mjs';
+const az='iv group a visa-free regime is being applied by the republic of azerbaijan for the ordinary passport holders 6. japan from july 1, 2026 to july 1, 2027 3 times and up to 30 days per entry';
+assert.equal(temporaryWaivers(az,'2026-06-30')[0].phase,'future');
+assert.deepEqual(temporaryWaivers(az,'2026-12-31')[0],{passport:'JP',start:'2026-07-01',end:'2027-07-01',days:30,entries:3,phase:'in-window'});
+assert.equal(temporaryWaivers(az,'2027-07-01')[0].phase,'recheck');
+for(const invalid of [az+az,az.replace('ordinary','service'),az.replace('july 1','july 32'),az+' except weekends'])
+  assert.deepEqual(temporaryWaivers(invalid,'2026-12-31'),[]);

@@ -54,6 +54,7 @@ export function checkQuotes(entry,page) {
 export function analyze(queue,manifest,pages,checkedAt){
   const names=new Map(manifest.destinations.map(d=>[d.iso2,clean(d.name)]));
   const usable=id=>pages.find(p=>p.id===id && p.trusted)?.fetched;
+  const waivers=temporaryWaivers(usable('az-waivers')?.normalizedText??'',checkedAt.slice(0,10));
   const la=laoList(usable("la-evisa")?.html??"");
   const kz=ordinaryRows(usable('kz-ordinary')?.html??'');
   const lk=sriLanka(usable('lk-tourism')?.normalizedText??'');
@@ -68,6 +69,9 @@ export function analyze(queue,manifest,pages,checkedAt){
     const transition=[c.before,c.after].map(r=>r?[r.status,r.days??''].join('/'): '-').join(' → ');
     g.transitions[transition]=(g.transitions[transition]??0)+1;
     const name=names.get(c.passport);
+    const waiver=dest==='AZ'&&waivers.find(w=>w.passport===c.passport);
+    if(waiver)g.signals.push({id:c.id,passport:c.passport,waiver,
+      review:'Check number of previous entries and effective dates. Do not publish an unrestricted waiver.'});
     if(dest==='LA'&&la.has(name)){
       g.signals.push({id:c.id,passport:c.passport,listedForApplication:true,
         review:'Application eligibility alone cannot establish visa requirement, duration or alternatives'});
@@ -83,8 +87,31 @@ export function analyze(queue,manifest,pages,checkedAt){
   }
   const sources=pages.map(({id,state,fetched,trusted})=>({id,state,trusted,url:fetched.requestedUrl??fetched.attempts?.[0]?.url??null,
     normalizedSha256:fetched.normalizedSha256??null}));
-  return {checkedAt,queueId:queue?.queueId??null,automaticPublicationAllowed:false,
+  return {checkedAt,waivers,queueId:queue?.queueId??null,automaticPublicationAllowed:false,
     sourceSetHash:normalizedSha256(JSON.stringify(sources)),sources,
     parsed:{LA:la.size,KZ:[...kz.values()].filter(Boolean).length,LK:lk.length},
     destinations:[...groups.values()].sort((a,b)=>b.count-a.count)};
+}
+
+// Temporary, capped entry entitlements must not become perpetual waivers.
+export function temporaryWaivers(text,today){
+  const sections=text.split('iv group a visa-free regime is being applied by the republic of azerbaijan for the ordinary passport holders');
+  if(sections.length!==2)return [];
+  const names={SA:'the kingdom of saudi arabia',OM:'the sultanate of oman',BH:'the kingdom of bahrain',
+    KW:'the state of kuwait',JP:'japan',KR:'the republic of korea',BA:'bosnia and herzegovina',SG:'republic of singapore'};
+  const body=sections[1].split('share this page')[0];
+  const result=[];
+  for(const [passport,name] of Object.entries(names)){
+    const parts=body.split(' '+name+' from ');
+    if(parts.length!==2)continue;
+    const match=parts[1].match(/^([a-z]+ \d{1,2}, \d{4}) to ([a-z]+ \d{1,2}, \d{4}) (\d+) times and up to (\d+) days (?:per|on each) entry(?= \d+\. | *$)/);
+    if(!match)continue;
+    const dates=match.slice(1,3).map(s=>new Date(s+' UTC'));
+    if(dates.some((d,i)=>!Number.isFinite(+d)||d.toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'}).toLowerCase()!==match[i+1]))continue;
+    const [start,end]=dates.map(d=>d.toISOString().slice(0,10));
+    if(end<=start || +match[3]<1 || +match[4]<1)continue;
+    result.push({passport,start,end,entries:+match[3],days:+match[4],
+      phase:today<start?'future':today>=end?'recheck':'in-window'});
+  }
+  return result;
 }

@@ -3,7 +3,7 @@ name: Update Borderly visa data
 on:
   push:
     branches: [main]
-    paths: [daily.mjs, approved_rules.mjs, queue_analysis.mjs, official_destination_sources.json, official_rule_policies.json, official_rule_evidence.json]
+    paths: [daily.mjs, mission_rules.mjs, approved_rules.mjs, queue_analysis.mjs, official_destination_sources.json, official_rule_policies.json, official_rule_evidence.json]
   workflow_dispatch:
     inputs:
       pinned_source_only:
@@ -132,6 +132,7 @@ jobs:
             blocked_source.json
             daily_status.json
             activation.json
+            mission_checks.json
             pending_review.json
             monitor_status.json
             monitor_issues.json
